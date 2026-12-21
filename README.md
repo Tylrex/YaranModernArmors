@@ -1,23 +1,31 @@
-# Yaran Modern Armors
+![Yaran Modern Armors for Minecraft 1.21.1 on NeoForge. Modern, Flamethrower and Ghillie uniforms.](docs/yaran.png)
 
-Yaran Modern Armors is a military armor mod for Minecraft Java 1.21.1 on NeoForge,
-inspired by the uniforms of Yara's armed forces in *Far Cry 6*.
+<p align="center">
+  <a href="docs/ARMOR.md">Armor guide</a> ·
+  <a href="docs/COMPATIBILITY.md">Mod compatibility</a>
+</p>
 
-The [equipment guide](docs/ARMOR.md) covers nine uniforms and four standalone
-helmets. A ghillie suit trades protection for a shorter mob detection range.
-Heavy special forces armor slows movement but absorbs more damage from hard hits.
-The officer's uniform is the only set that accepts enchantments.
+**Yaran Modern Armors** is a collection of military uniforms for Minecraft Java
+inspired by Yara's armed forces in *Far Cry 6*.
+The collection spans nine sets, from a white beret and a simple field harness
+to the sealed suit of a Yaran flamethrower trooper. Four extra helmets come
+in black or white, with a narrow eye slit or a full visor.
 
-## Reference
+## Choosing your gear
 
-- [Armor and set bonuses](docs/ARMOR.md) lists protection by slot, durability and mixed sets.
-- [Compatibility](docs/COMPATIBILITY.md) covers NeoForge, TaCZ holsters and 3D Skin Layers.
-- [Model reference](docs/MODELS.md) maps Classic and Slim skins to GeckoLib assets.
+For a quiet approach, the **Ghillie** suit will cut the distance at which
+mobs spot you by 35%. Once they start chasing you, camouflage won't help.
 
-See [Contributing](CONTRIBUTING.md) for documentation checks and [AGENTS.md](AGENTS.md)
-for repository rules.
+In a fight, **Special Forces** armor will let you recover half a heart after
+eight seconds without taking damage. Swap in heavier plates for extra protection
+against hard hits. You can mix the two sets and keep the healing bonus.
 
-## License
+Heading into the Nether? The **Flamethrower** suit will cut fire and lava damage
+by 75%, but you'll still burn. Prefer to choose your own protection? The
+**Officer** uniform will be the only set you can enchant.
 
-The [MIT License](LICENSE) covers original code and documentation.
-See [Third-party notices](THIRD_PARTY_NOTICES.md) for artwork and game assets.
+[Compare all nine sets and helmets](docs/ARMOR.md)
+
+---
+
+[MIT License](LICENSE) · [Artwork and third-party notices](THIRD_PARTY_NOTICES.md)

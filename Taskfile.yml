@@ -1,0 +1,12 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+  check:
+    desc: Check documentation links and armor totals
+    cmds:
+      - python scripts/check_docs.py
+      - git diff --check
+      - git diff --cached --check

@@ -1,0 +1,54 @@
+# Armor and set bonuses
+
+Armor points are listed in helmet, chestplate, leggings and boots order.
+Each piece contributes one quarter of the set's toughness. Multiply the durability
+factor by 11, 16, 15 or 13 respectively to get the durability of each piece.
+
+| Uniform | Armor | By slot | Toughness | Durability factor | Full set |
+|---|---:|---|---:|---:|---|
+| Field I (white beret) | 10 | 1/5/3/1 | 0 | 12 | No bonus |
+| Field II (white helmet) | 14 | 2/6/4/2 | 0 | 16 | No bonus |
+| Modern I (red beret) | 12 | 1/6/3/2 | 2 | 20 | +5% movement speed |
+| Modern II (black helmet) | 16 | 2/7/5/2 | 4 | 24 | +3% movement speed |
+| Ghillie | 7 | 1/3/2/1 | 0 | 10 | 35% shorter detection range |
+| Special Forces | 24 | 4/9/7/4 | 10 | 35 | Recovery, -5% movement speed |
+| Heavy Special Forces | 26 | 4/11/7/4 | 12 | 40 | Recovery, -10% movement speed |
+| Officer | 25 | 3/10/8/4 | 10 | 28 | Enchantability 25 |
+| Flamethrower | 20 | 3/8/6/3 | 8 | 32 | 75% less fire and lava damage, -7% movement speed |
+
+## Mixing pieces
+
+Armor, toughness and movement penalties apply per piece. Each heavy piece carries
+a quarter of its set's speed penalty. Two heavy and two standard Special Forces
+pieces give a 7.5% penalty and retain recovery. No piece adds knockback resistance.
+
+- **Recovery:** Restore half a heart after eight seconds without damage, then
+  half a heart every six seconds. Taking damage or breaking the set resets the timer.
+- **Concealment:** A full ghillie suit reduces a 16-block detection range to 10.4
+  blocks. It does not break pursuit or affect players, bosses or the Warden.
+- **Heat protection:** The full Flamethrower suit reduces remaining fire and lava
+  damage after armor. It does not extinguish the wearer.
+- **Mobility:** Speed bonuses require all four pieces of the same Modern uniform.
+- **Enchantments:** Only Officer pieces accept enchantments at a table or from
+  books on an anvil. Other pieces have zero enchantability.
+
+## Standalone helmets
+
+Both styles come in black and white. Neither counts toward a uniform bonus.
+
+| Style | Armor | Toughness | Durability | Movement speed |
+|---|---:|---:|---:|---:|
+| Slit | 3 | 1 | 264 | Unchanged |
+| Visor | 4 | 2 | 330 | -2% |
+
+## Heavy plates
+
+Under vanilla armor rules, both Special Forces sets reduce a 10-point hit to
+2 damage. Against a 30-point hit, the standard set takes 9.2 damage and the
+heavy set takes 6. These examples exclude enchantments and armor penetration.
+
+## Equipment bench
+
+The bench costs three iron blocks and three wooden panels of any wood type.
+Holster placement follows the uniform's belt or thigh rig. See the
+[TaCZ integration rules](COMPATIBILITY.md).

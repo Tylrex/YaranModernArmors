@@ -1,0 +1,13 @@
+.gradle/
+build/
+out/
+run/
+runs/
+.idea/
+*.iml
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.zip
+*.log
+.env
+__pycache__/

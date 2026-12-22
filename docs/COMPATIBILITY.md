@@ -27,7 +27,7 @@ compatible TaCZ builds on both sides.
 | Profile | Expected behavior |
 |---|---|
 | Base game with NeoForge and GeckoLib | Armor works without either optional mod, including after reconnecting to a dedicated server. |
-| 3D Skin Layers | Exposed layers keep their depth. Covered layers stay inside the sleeves on Classic and Slim skins. |
+| 3D Skin Layers | Exposed layers keep their depth. Thick sleeves and trousers can overlap armor (see below). |
 | TaCZ | Pistols sit in the belt or thigh holster. Drawing, switching and removing gear must never duplicate or lose a pistol. |
 | Both integrations | A second player sees the correct sleeves and holster while the wearer crouches, aims and reloads. |
 
@@ -57,11 +57,10 @@ against the previous [display snapshot](ARCHITECTURE.md#holster-visuals) before 
 
 ### Rendering boundary
 
-Use a named anchor under the actual leg or torso bone. Hold its position, rotation
-and scale in the client model mapping. Never guess placement from a filename.
-The visual is the base gun model, not a promise to mirror custom attachments.
-Confirm a supported client render path for the pinned TaCZ build before enabling
-it. A missing anchor, gun definition or usable model leaves an empty holster.
+The thigh holster follows the right leg and the Officer belt follows the torso.
+The client draws the base gun in TaCZ's fixed item view, muzzle down. It does
+not mirror custom attachments. Large pistols such as the Desert Eagle can
+extend past the front of the holster.
 
 ### Source references
 
@@ -71,6 +70,16 @@ it. A missing anchor, gun definition or usable model leaves an empty holster.
 - [Glock 17 definition](https://github.com/MCModderAnchor/TACZ/blob/3d994ee93683a0e6f6234bb07b49bd1fb26e26a2/src/main/resources/assets/tacz/custom/tacz_default_gun/data/tacz/index/guns/glock_17.json)
 
 ## 3D Skin Layers
+
+If a skin shows through a glove, compare the same pose with the corresponding
+sleeve turned off in **Options → Skin Customization**. A solid outer sleeve
+can overlap gloves on Field I, Field II, Modern I, Ghillie and both Special
+Forces sets even without 3D Skin Layers. With 3D Skin Layers 1.12.0, a thick
+cuff or trouser layer can also cover the Flamethrower glove or reflective
+stripes. The mod leaves your skin settings alone.
+
+First-person armor follows the arm rendered by Minecraft. An item that
+renders without a player arm will not show a floating glove.
 
 Treat `skinlayers3d` as an optional client mod. The dedicated server must not
 load its classes or require it on either player. Start with geometry clearance

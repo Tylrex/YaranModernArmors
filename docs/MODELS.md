@@ -63,6 +63,13 @@ leggings pass must not suppress boots. Draw any [holstered pistol](COMPATIBILITY
 once on the designated piece. Check [outer layers](COMPATIBILITY.md#3d-skin-layers)
 separately from GeckoLib geometry.
 
+### First person
+
+`UniformRenderer` listens for NeoForge's `RenderArmEvent`. It draws only
+the requested chestplate arm in the caller's pose, then lets Minecraft draw
+the hand and skin. A separate neutral pose for each hand prevents a previous
+third-person animation from carrying over. The Officer belt has no sleeves.
+
 ### Asset acceptance
 
 For each model, compare stems, bone parents, nonempty cubes by slot, atlas

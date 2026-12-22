@@ -14,7 +14,7 @@ in black or white, with a narrow eye slit or a full visor.
 
 ## Installation
 
-[Download the JAR from GitHub Releases](https://github.com/Tylrex/YaranModernArmors/releases/latest).
+[Build the beta JAR](docs/BUILD.md) or use the copy provided by your server.
 Install it alongside [GeckoLib 4.9.6](https://modrinth.com/mod/geckolib/version/k7D9pAsm)
 on the client and dedicated server. Use Minecraft 1.21.1, Java 21 and NeoForge
 21.1.150 or later in the 21.1 series. See [Build and verification](docs/BUILD.md)

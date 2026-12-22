@@ -45,10 +45,31 @@ restore the previous mod set and backup together if saved data changed.
 
 ## Verification
 
-### Results for 1.0.0
+### Results for 0.2.0-beta.7
+
+The build on NeoForge 21.1.150 passed both JUnit tests. All five required
+GameTests passed on 21.1.268 with TaCZ. The packaged JAR has SHA-256
+`ed76ff5d68658d5a670b5289f8b6ad918f75eb377fd3e31cd62e6b5f7f22d6a6`.
+
+With GeckoLib 4.9.6, TaCZ 1.2.0-hotfix2 and 3D Skin Layers 1.12.0 on
+21.1.268, Classic and Slim players displayed the Glock 17, Desert Eagle
+and golden Desert Eagle muzzle down on Modern II leggings and the Officer
+belt. A Classic player sprinted with belt and thigh equipment. Comparing
+all nine uniforms and four helmets revealed [outer layer overlap](COMPATIBILITY.md#3d-skin-layers).
+First-person checks covered both dominant hands, with a plain Classic
+client as a control and a Slim client holding a Glock.
+
+On a dedicated server, a second client tracked the belt, removal, crouch,
+draw, aim, reload, return to the thigh and drop. The dropped Glock matched
+the reloaded stack and no copy remained in the inventory. Aim and reload
+were triggered by the server; this does not verify every local input
+animation. The observer logged a connection reset when the test server
+stopped after the drop. This run did not cover shaders or custom gun packs.
+
+### Earlier 1.0.0 test build (withdrawn)
 
 The Gradle build and all five required GameTests passed on NeoForge
-21.1.150 without optional mods. The release JAR has SHA-256
+21.1.150 without optional mods. The test JAR has SHA-256
 `e0a363cb4805937be3e70b5b5916d91f95b36116a8568408a9aa9140cc34fb40`.
 Comparing every uncompressed entry against beta.6 showed one difference:
 the version in `META-INF/neoforge.mods.toml`. The dedicated multiplayer

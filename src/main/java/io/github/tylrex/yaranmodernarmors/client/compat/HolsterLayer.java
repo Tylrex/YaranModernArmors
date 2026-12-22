@@ -50,7 +50,8 @@ public final class HolsterLayer extends RenderLayer<AbstractClientPlayer, Player
                 pose.translate(-4.52 / 16, 11.9 / 16, -.3 / 16);
             }
             pose.mulPose(Axis.YP.rotationDegrees(90));
-            pose.mulPose(Axis.ZP.rotationDegrees(90));
+            // TaCZ's FIXED view needs a quarter turn to put the muzzle down and grip behind.
+            pose.mulPose(Axis.ZP.rotationDegrees(-90));
             pose.scale(.48f, .48f, .48f);
             Minecraft.getInstance().getItemRenderer().renderStatic(visual, ItemDisplayContext.FIXED, light,
                     OverlayTexture.NO_OVERLAY, pose, buffers, player.level(), player.getId());

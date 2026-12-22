@@ -3,15 +3,24 @@ package io.github.tylrex.yaranmodernarmors.client.render;
 import io.github.tylrex.yaranmodernarmors.YaranModernArmors;
 import io.github.tylrex.yaranmodernarmors.armor.*;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.AnimationUtils;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
+@EventBusSubscriber(modid = YaranModernArmors.ID, value = Dist.CLIENT)
 public final class UniformRenderer implements GeoRenderProvider {
     private final GeoArmorRenderer<UniformItem> classic;
     private final GeoArmorRenderer<UniformItem> slim;
@@ -25,8 +34,50 @@ public final class UniformRenderer implements GeoRenderProvider {
     @Override
     public <T extends LivingEntity> HumanoidModel<?> getGeoArmorRenderer(T wearer, ItemStack stack,
             EquipmentSlot slot, HumanoidModel<T> original) {
+        return rendererFor(wearer);
+    }
+
+    private GeoArmorRenderer<UniformItem> rendererFor(LivingEntity wearer) {
         return wearer instanceof AbstractClientPlayer player && player.getSkin().model() == PlayerSkin.Model.SLIM
                 ? slim : classic;
+    }
+
+    // PlayerRenderer poses an empty hand at age zero. Keep that pose separate from
+    // the shared player model, which may still be posed for a third-person view.
+    private static final class Arms {
+        static final HumanoidModel<?> RIGHT = pose(true);
+        static final HumanoidModel<?> LEFT = pose(false);
+
+        private static HumanoidModel<?> pose(boolean right) {
+            var root = HumanoidModel.createMesh(CubeDeformation.NONE, 0).getRoot().bake(64, 64);
+            var model = new HumanoidModel<>(root);
+            model.young = false;
+            model.setAllVisible(false);
+            var arm = right ? model.rightArm : model.leftArm;
+            arm.visible = true;
+            AnimationUtils.bobModelPart(arm, 0, right ? 1 : -1);
+            return model;
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void renderSleeve(RenderArmEvent event) {
+        var player = event.getPlayer();
+        var stack = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (player.isInvisible() || player.isSpectator()
+                || !(stack.getItem() instanceof UniformItem item)
+                || item.uniform == ArmorCatalog.OFFICER
+                || !(GeoRenderProvider.of(stack) instanceof UniformRenderer provider)) {
+            return;
+        }
+
+        var renderer = provider.rendererFor(player);
+        var arm = event.getArm() == HumanoidArm.RIGHT ? Arms.RIGHT : Arms.LEFT;
+        var buffers = event.getMultiBufferSource();
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        renderer.prepForRender(player, stack, EquipmentSlot.CHEST, arm, buffers, partial, 0, 0, 0, 0);
+        renderer.defaultRender(event.getPoseStack(), item, buffers, null, null, 0, partial,
+                event.getPackedLight());
     }
 
     private static final class Model extends GeoModel<UniformItem> {

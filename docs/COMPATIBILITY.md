@@ -27,7 +27,7 @@ compatible TaCZ builds on both sides.
 | Profile | Expected behavior |
 |---|---|
 | Base game with NeoForge and GeckoLib | Armor works without either optional mod, including after reconnecting to a dedicated server. |
-| 3D Skin Layers | Exposed layers keep their depth. Thick sleeves and trousers can overlap armor (see below). |
+| 3D Skin Layers | Gloves cover the cuffs. Exposed skin stays visible between straps and on bare hands. |
 | TaCZ | Pistols sit in the belt or thigh holster. Drawing, switching and removing gear must never duplicate or lose a pistol. |
 | Both integrations | A second player sees the correct sleeves and holster while the wearer crouches, aims and reloads. |
 
@@ -71,12 +71,15 @@ extend past the front of the holster.
 
 ## 3D Skin Layers
 
-If a skin shows through a glove, compare the same pose with the corresponding
-sleeve turned off in **Options → Skin Customization**. A solid outer sleeve
-can overlap gloves on Field I, Field II, Modern I, Ghillie and both Special
-Forces sets even without 3D Skin Layers. With 3D Skin Layers 1.12.0, a thick
-cuff or trouser layer can also cover the Flamethrower glove or reflective
-stripes. The mod leaves your skin settings alone.
+In beta.8, all seven uniforms with gloves covered the test skin's outer cuff
+on Classic and Slim with 3D Skin Layers 1.12.0. The Flamethrower trousers
+also kept both reflective stripes visible. Modern II and Officer leave the
+hands bare. Skin between thigh straps is visible by design.
+
+If a cuff still shows through a glove, compare the same pose with that
+sleeve turned off in **Options → Skin Customization**. Include both views,
+the uniform and the arm width in a bug report. The mod leaves your skin
+settings alone.
 
 First-person armor follows the arm rendered by Minecraft. An item that
 renders without a player arm will not show a floating glove.

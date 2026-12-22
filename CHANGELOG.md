@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-beta.8
+
+Gloves now cover the fingertips on seven uniforms. All eight pairs of boots
+have more room around the soles and inside edges. The Flamethrower suit
+also has wider sleeves and trousers to fit over outer skin layers.
+Inventory icons now match the updated armor.
+
+Stop the game and server, replace the JAR on both sides and restart.
+Existing items and settings carry over. No separate resource pack is needed.
+
 ## 0.2.0-beta.7
 
 TaCZ pistols now point muzzle down in both the thigh and Officer belt

@@ -45,6 +45,23 @@ restore the previous mod set and backup together if saved data changed.
 
 ## Verification
 
+### Results for 0.2.0-beta.8
+
+The Gradle build on NeoForge 21.1.150 passed both JUnit tests. JAR SHA-256:
+`d71dd202da17f74d6926793d106cf36fbcff259062d4ea29ee0a3390d383e64b`.
+
+On 21.1.268 with GeckoLib 4.9.6, the client checks covered all nine
+uniforms. The Classic profile ran with and without TaCZ 1.2.0-hotfix2 and
+3D Skin Layers 1.12.0. The Slim profile ran with both mods, using a build
+that differed from the final JAR only in 16 inventory icons.
+
+The [glove and trouser checks](COMPATIBILITY.md#3d-skin-layers) used a
+contrasting left cuff and right trouser leg. Sprint checks covered
+Flamethrower boots with and without leggings and the full Field I uniform.
+First-person views showed both dominant hands and a drawn Glock 17.
+These views did not confirm aim down sights. Dedicated multiplayer and
+GameTests were not repeated for this asset update.
+
 ### Results for 0.2.0-beta.7
 
 The build on NeoForge 21.1.150 passed both JUnit tests. All five required

@@ -71,7 +71,31 @@ a player crafted a Field I Harness and reconnected. Client and server agreed
 on one harness, 28 of the original 32 iron ingots and 28 of 32 leather.
 The Officer uniform still gave 25 armor after reconnecting. Removing the
 belt left 3 armor from the cap on both sides. No holster appeared.
-The two-player tests below used beta.5.
+
+On a 21.1.268 dedicated server with TaCZ 1.2.0-hotfix2, two clients also
+ran 3D Skin Layers 1.12.0. A late observer saw the Officer belt holster
+clear on removal and the Glock move to the Modern II thigh holster.
+All six meshes on the remote Slim player reported visible while crouching,
+aiming and reloading. After the player holstered and dropped the Glock,
+the observer saw an empty holster. The server found no remaining Glock
+in the inventory and one matching dropped stack with all 16 rounds.
+
+#### Dedicated server memory
+
+Two runs per profile, in reverse order for the second pair, used copies of
+one flat world on NeoForge 21.1.268 with GeckoLib 4.9.6, Java 21, Serial GC
+and a 512 MiB heap limit. Both profiles used the same development launcher,
+view and simulation distances of 3, no players and no TaCZ. Values are in
+MiB after three `/reload` commands and a forced collection at each sample.
+
+| Profile | Used Java heap | Windows working set |
+|---|---|---|
+| Without Yaran | 169.09, 169.08 | 560.87, 560.80 |
+| With Yaran | 169.51, 169.48 | 561.39, 561.00 |
+
+The mean differences were +0.41 MiB of heap and +0.36 MiB of working set.
+These measurements overlap; do not add them. They describe idle overhead,
+not peak use, per-player cost or a recommended server memory limit.
 
 ### Results for 0.2.0-beta.5
 

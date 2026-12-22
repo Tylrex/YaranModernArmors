@@ -23,3 +23,12 @@ texture, `textures/armor/yara_scout.png`.
 
 Use the wearer's skin, even when the viewer has a different arm width.
 Geometry selection never changes item IDs, recipes or [armor values](ARMOR.md).
+
+## R6 slot coverage
+
+In the supplied Officer geometry only armorHead and armorBody carry cubes.
+The four-slot stat table therefore needs either matching leg and boot assets
+or an explicitly revised slot distribution. Do not silently ship invisible pieces
+or redistribute protection. Check the replacement archive before registration.
+Field I and II have asymmetric leg geometry; do not mirror the holster automatically.
+Standalone helmets use head geometry only. See [rendering checks](RENDERING.md).

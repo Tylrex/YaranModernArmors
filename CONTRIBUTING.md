@@ -1,5 +1,8 @@
 # Contributing
 
+Start with the [source tree](docs/PROJECT_STRUCTURE.md). The [build contract](docs/BUILD.md)
+lists dependency constraints and the [test matrix](docs/TESTING.md) defines what to verify.
+
 ## Where to make changes
 
 | Change | Reference | What to verify |

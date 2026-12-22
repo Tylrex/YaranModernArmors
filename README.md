@@ -37,9 +37,8 @@ YaranModernArmors/
 └── CONTRIBUTING.md       Setup and reporting guidelines
 ```
 
-See the [package layout](docs/ARCHITECTURE.md) for the split between gameplay,
-rendering and optional mods. Run `task check` from the repository root with
-the [contributor tools](CONTRIBUTING.md) installed.
+[Source tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·
+[Equipment bench](docs/CRAFTING.md) · [Contributing](CONTRIBUTING.md)
 
 ---
 

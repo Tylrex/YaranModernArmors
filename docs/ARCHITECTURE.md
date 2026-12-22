@@ -1,65 +1,66 @@
 # Mod architecture
 
-The server decides what the wearer has equipped and which effects apply.
-Each client draws that equipment using the wearer's skin. Two players looking
-at the same uniform should see the same sleeve width, even if their own skins differ.
+[Project structure](PROJECT_STRUCTURE.md) maps the design to files. The rules below
+are implementation contracts for a single NeoForge mod on both client and server.
 
-## Package structure
+| Decision | Owner | Reference |
+|---|---|---|
+| Item identity and default stats | ArmorCatalog | [Armor](ARMOR.md) |
+| Effective rules in this world | ServerConfig and Loadout | [Configuration](CONFIGURATION.md) |
+| Equipment production | Server menu and recipe manager | [Crafting](CRAFTING.md) |
+| Pose and skin selection | Client renderer | [Rendering](RENDERING.md) · [Models](MODELS.md) |
+| Optional gun display | Server selection, client visuals | [TaCZ](integrations/TACZ.md) · [Networking](NETWORKING.md) |
+| Layer visibility | Client renderer | [3D Skin Layers](integrations/SKIN_LAYERS.md) |
+| Supported environments | Release tests | [Build](BUILD.md) · [Compatibility](COMPATIBILITY.md) · [Testing](TESTING.md) |
 
-This is the proposed Java layout for Minecraft 1.21.1 on NeoForge 21.1.x. The repository currently
-contains the specifications and their checks. The Java sources and Gradle build
-are not included yet.
+## Identity
 
-```text
-<base package>/
-├── registry/           Stable item and equipment bench IDs
-├── armor/              Slot values, durability and enchantment rules
-├── effects/            Set bonuses, recovery timers and damage modifiers
-├── bench/              Recipe matching and server-side crafting
-├── compat/tacz/        Optional pistol identification and holster rules
-└── client/
-    ├── render/         GeckoLib geometry, textures and attachment points
-    └── compat/         TaCZ poses and 3D Skin Layers visibility
-```
+Use `yaranmodernarmors:<set>_<piece>`. The set keys in model table order are
+`field_1`, `field_2`, `modern_1`, `modern_2`, `ghillie`, `special`, `heavy`,
+`officer` and `flame`. Piece suffixes are `helmet`, `chestplate`, `leggings` and
+`boots`. Standalone helmets use `slit_white`, `slit_black`, `visor_white` and
+`visor_black`. Reserve `equipment_bench` for the block and its item.
 
-Only client code may load rendering classes. Keep optional mod types out of
-common method signatures so a dedicated server can load the base equipment
-without TaCZ or 3D Skin Layers installed.
+Register real pieces only. A render asset rename, player skin change or translation
+must never change a saved ID. Before shipping an ID change, test a copy of a world
+containing the old items in equipment slots, chests and inventories. Keep the old
+ID unless a migration exists.
 
-## Changing armor
+## Equipment lifecycle
 
-Consider a player wearing standard Special Forces armor who equips a heavy
-chestplate. Both pieces belong to the same set family. The swap adds two armor
-points and keeps recovery active. Replacing the helmet with a standalone visor
-breaks the set and resets recovery, even if total armor stays the same.
+1. Register entries on the mod bus. Read the actual stack in each armor slot on
+   login, respawn, dimension entry and `LivingEquipmentChangeEvent` on the server.
+2. Reject mismatched slots. Derive family and bonuses from the four keys. Apply
+   armor and toughness once through item attributes. Use one transient player
+   speed modifier for the sum of penalties and the active bonus. Replace it by
+   stable ID; never subtract a cached amount from another mod's modifier.
+3. Standard to heavy chestplate changes armor from 24 to 26 without resetting
+   recovery. A standalone visor keeps 26 armor but breaks the family. Remove
+   recovery immediately, even if an old heal would be due on the same tick.
+4. Track only eligible players by UUID and next eligible game tick. Start at
+   +160 ticks, reset on positive health damage in `LivingDamageEvent.Post`,
+   then heal one point every 120 ticks up to max health. Check the set again
+   before healing. Clear on death, logout, world transfer and server stop.
+   No persistent timers or delayed callbacks carrying player references.
 
-Recalculate bonuses from the four equipped slots. Replace the previous modifiers
-instead of adding another copy on each equipment event. On reconnect, derive the
-bonuses from the equipped items again. The [armor guide](ARMOR.md) defines the
-numbers and the rules for mixed sets.
+## Combat rules
 
-## Resources
+- In `LivingDamageEvent.Pre` multiply remaining fire-tagged damage once after
+  armor and potions. Do not cancel fire ticks or apply a second lava multiplier.
+- In `LivingEvent.LivingVisibilityEvent` multiply visibility by 0.65 only for
+  eligible hostile observers acquiring a target. Skip a null observer, the
+  current pursuer and the exempt entity tag (including bosses and Warden).
+  This affects AI that uses vanilla visibility, not every custom sensor.
+- Non-officer items reject enchanting-table selection, enchantment support and
+  book application via `IItemExtension`. Zero enchantability alone is insufficient.
+  Preserve ordinary repairs and renaming. Officer gear uses normal slot rules.
 
-Paths below are relative to the proposed `src/main/resources/` directory.
+## Dependency boundaries
 
-```text
-META-INF/neoforge.mods.toml     Loader metadata and dependency ranges
-assets/<modid>/
-├── geo/armor/                 Classic and Slim geometry
-├── textures/armor/            Shared armor textures
-├── models/item/               Inventory models
-└── lang/                      Display names and tooltips
-data/<modid>/recipe/           Crafting recipes
-```
+Common registration cannot reference client classes, even in static initializers.
+Use physical client registration for screens, rendering and visual handlers.
+Only the isolated TaCZ classes may import its API. The base mod needs neither
+optional integration to load. A visual failure cannot alter equipment or inventory.
 
-Use the [model reference](MODELS.md) to pair geometry with its texture.
-For example, Modern I has two geometry files but one texture. A skin change
-only affects the client's choice of geometry. It must never replace the item
-or reset its durability.
-
-## Verification
-
-Run [documentation checks](../CONTRIBUTING.md) for table and link changes.
-For gameplay changes, test the chestplate and visor swaps above, then reconnect
-and check for duplicate modifiers. For rendering changes, use a Classic wearer
-and a Slim observer, swap roles and repeat the [integration checks](COMPATIBILITY.md).
+See the [NeoForge 1.21.1 living events](https://github.com/neoforged/NeoForge/tree/2ffbdab6d4ef41bce895fbeb14cca0795af239f0/src/main/java/net/neoforged/neoforge/event/entity/living)
+and [item extension hooks](https://github.com/neoforged/NeoForge/blob/2ffbdab6d4ef41bce895fbeb14cca0795af239f0/src/main/java/net/neoforged/neoforge/common/extensions/IItemExtension.java).

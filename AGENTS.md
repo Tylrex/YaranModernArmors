@@ -15,6 +15,10 @@ page focused on the mod, with technical details in docs/.
 
 ## Mod boundaries
 
+Consult the [source tree](docs/PROJECT_STRUCTURE.md) and [ownership rules](docs/ARCHITECTURE.md)
+before choosing a package. Add files with working behavior only. Update the tree
+when ownership changes. Use the [test matrix](docs/TESTING.md) to select relevant checks.
+
 - Target Minecraft Java 1.21.1, NeoForge 21.1.x and Java 21. Use the Gradle Wrapper
   for Java builds. Keep dependency versions in one place.
 - Keep rendering and skin lookups on the client. The server owns inventory,

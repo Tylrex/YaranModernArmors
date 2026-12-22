@@ -4,6 +4,9 @@ Target platform: Minecraft Java 1.21.1, Java 21, NeoForge 21.1.x and GeckoLib 4.
 The distribution target is one JAR across compatible NeoForge builds. The exact
 range depends on the NeoForge APIs and GeckoLib version used by each release.
 
+See [version evidence](BUILD.md), [TaCZ](integrations/TACZ.md),
+[3D Skin Layers](integrations/SKIN_LAYERS.md) and the [test matrix](TESTING.md).
+
 ## Integration requirements
 
 | Profile | Expected behavior |

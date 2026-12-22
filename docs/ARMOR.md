@@ -49,6 +49,6 @@ heavy set takes 6. These examples exclude enchantments and armor penetration.
 
 ## Equipment bench
 
-The bench costs three iron blocks and three wooden panels of any wood type.
+See [Equipment bench](CRAFTING.md) for the vanilla recipe and the custom armor menu.
 Holster placement follows the uniform's belt or thigh rig. See the
 [TaCZ integration rules](COMPATIBILITY.md).

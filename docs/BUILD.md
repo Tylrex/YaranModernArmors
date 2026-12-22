@@ -45,6 +45,27 @@ restore the previous mod set and backup together if saved data changed.
 
 ## Verification
 
+### Results for 1.0.0
+
+The Gradle build and all five required GameTests passed on NeoForge
+21.1.150 without optional mods. The release JAR has SHA-256
+`e0a363cb4805937be3e70b5b5916d91f95b36116a8568408a9aa9140cc34fb40`.
+Comparing every uncompressed entry against beta.6 showed one difference:
+the version in `META-INF/neoforge.mods.toml`. The dedicated multiplayer
+and equipment results below were recorded on beta.6.
+
+The 1.0.0 client ran on NeoForge 21.1.268 with Optimized FPS 3.1.24,
+Sodium 0.8.13, GeckoLib 4.9.6, TaCZ 1.2.0-hotfix2 and 3D Skin Layers 1.12.0.
+It crafted one Field I Harness, showed a Glock 17 on the Modern I thigh
+and moved it to the Officer belt. The Officer pair gave 25 armor.
+
+Resource reload completed in the full pack. All four Modern II pieces
+remained visible on the armor stand, followed by an Officer preview on
+the Slim player. Two rear views each of sprinting and swimming showed
+Modern II following the player, with all six skin meshes reporting visible.
+The client saved the world and exited normally. Mesa llvmpipe still logged
+`glBindTextureUnit` errors during startup. This run did not use shaders.
+
 ### Results for 0.2.0-beta.6
 
 On NeoForge 21.1.150 without optional mods, both JUnit tests and all five

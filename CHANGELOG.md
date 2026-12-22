@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0
+
+The first stable release includes nine uniforms, four standalone helmets,
+38 equipment bench recipes and eight advancements. The server controls
+movement, recovery, camouflage, heat protection and TaCZ holsters.
+The interface supports English, Russian and Ukrainian.
+
+This release uses the same gameplay code and resources as beta.6. Back up
+your world, stop the server, close the game and replace the old JAR on both
+sides. Keep your existing settings. No data migration or separate resource
+pack is required when upgrading from beta.6.
+
 ## 0.2.0-beta.6
 
 The Officer cap and belt now accept enchantments at an enchanting table and

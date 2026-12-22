@@ -14,9 +14,11 @@ in black or white, with a narrow eye slit or a full visor.
 
 ## Installation
 
-Install **GeckoLib 4.9.6** and the same Yaran Modern Armors JAR on the client
-and dedicated server. The beta targets Minecraft 1.21.1 with NeoForge 21.1.150 or later in the 21.1 series
-and Java 21. See [Build and verification](docs/BUILD.md) for Gradle commands.
+[Download the JAR from GitHub Releases](https://github.com/Tylrex/YaranModernArmors/releases/latest).
+Install it alongside [GeckoLib 4.9.6](https://modrinth.com/mod/geckolib/version/k7D9pAsm)
+on the client and dedicated server. Use Minecraft 1.21.1, Java 21 and NeoForge
+21.1.150 or later in the 21.1 series. See [Build and verification](docs/BUILD.md)
+for Gradle commands and tested combinations.
 
 At a crafting table, place three wooden slabs above three iron blocks. Open the
 equipment bench, choose a piece and select **Craft**. Materials come from your

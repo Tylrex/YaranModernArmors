@@ -1,6 +1,6 @@
 # Project structure
 
-The [repository overview](../README.md) lists tracked files. This tree specifies
+The [README](../README.md#package-structure) summarizes the Java packages. This tree specifies
 where the implementation belongs. Only documentation, its checks and the banner
 exist today. Add each source with its behavior, never as an empty placeholder.
 

@@ -26,18 +26,27 @@ by 75%, but you'll still burn. Prefer to choose your own protection? The
 
 [Compare all nine sets and helmets](docs/ARMOR.md)
 
-## Repository structure
+## Package structure
+
+Planned layout under `src/main/java/io/github/tylrex/yaranmodernarmors/`:
 
 ```text
-YaranModernArmors/
-├── docs/                 Armor, models, compatibility and architecture
-├── scripts/              Link and armor stat checks
-├── .github/workflows/    Automated checks for pushes and pull requests
-├── Taskfile.yml          Local check commands
-└── CONTRIBUTING.md       Setup and reporting guidelines
+io.github.tylrex.yaranmodernarmors
+├── YaranModernArmors.java   NeoForge entry point and event registration
+├── registry/                Armor items, equipment bench and recipe types
+├── armor/                   Armor stats, equipment slots and set matching
+├── effects/                 Recovery, camouflage and heat protection
+├── bench/                   Bench block, menu and crafting rules
+├── config/                  Server balance settings
+├── compat/tacz/             Pistol selection and holster tracking
+├── network/                 Holster updates for nearby players
+├── client/                  Client setup and bench screen
+│   ├── render/              GeckoLib models, poses and armor layers
+│   └── compat/              Holstered weapon rendering
+└── data/                    Recipe, loot, tag and item model generation
 ```
 
-[Source tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·
+[Full source and resource tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Equipment bench](docs/CRAFTING.md) · [Contributing](CONTRIBUTING.md)
 
 ---

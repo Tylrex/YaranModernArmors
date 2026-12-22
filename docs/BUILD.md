@@ -55,7 +55,17 @@ repairs and could be renamed without repairing them.
 
 The JAR has SHA-256 `248a30d29402db45ce5169194acacf1feb5e175677a09805c8ad68049d134c77`.
 Only the Officer enchantment tags and version metadata differ from beta.5.
-The client and multiplayer results below refer to beta.5.
+The packaged JAR also passed all five GameTests on NeoForge 21.1.268 with
+TaCZ 1.2.0-hotfix2, including hotbar pistol selection.
+
+On 21.1.268 with GeckoLib 4.9.6, Sodium 0.8.15, TaCZ 1.2.0-hotfix2 and
+3D Skin Layers 1.12.0, a Slim player crafted one Field I Harness for four
+iron ingots and four leather. Switching from Modern I to Officer moved the
+Glock 17 from thigh to belt and gave 25 armor. A Modern II armor stand
+showed all four pieces before and after a resource reload. The subsequent
+Officer inventory preview showed the cap and belt, and all six skin meshes
+reported visible. This singleplayer check used Mesa llvmpipe without shaders.
+The multiplayer results below refer to beta.5.
 
 ### Results for 0.2.0-beta.5
 

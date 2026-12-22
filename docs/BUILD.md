@@ -60,6 +60,7 @@ The 21.1.268 clients used both. The dedicated server used TaCZ without Skin Laye
 | 21.1.233 | TaCZ only, integrated server | The bench crafted one harness. The Glock 17 moved from the right thigh to the belt with Officer gear. The uniform gave 25 armor. |
 | 21.1.233 | Dedicated server, one client with both optional mods | Moving the Glock to the offhand cleared the holster. Moving it out of the hotbar showed the Desert Eagle. Removing the belt cleared the display without changing any of the three weapon stacks. |
 | 21.1.268 | Two clients on a dedicated server | The observer saw the Glock 17 on the right thigh. The holster cleared on draw and showed the pistol again after tracking resumed. Officer gear moved it to the belt. A separate Slim run confirmed the helmet strap and thigh view from the side. |
+| 21.1.268 | Late observer, Slim wearer | The observer received the belt state, then saw the holster clear when the wearer removed the belt. All three gun stacks stayed intact. With Modern II equipped, the observer saw the Glock on the thigh while crouching and no duplicate during aim or reload. The server reported 16 rounds after reloading. |
 | 21.1.268 | [Optimized FPS 3.1.24](https://modrinth.com/modpack/optimized-fps/version/oujrOAVO), integrated server | The armor preview and bench rendered. One Field I Harness cost four leather and four iron ingots. Officer gear gave 25 armor. The software renderer logged OpenGL errors during startup. |
 | 21.1.268 | [Sodium 0.8.13](https://modrinth.com/mod/sodium/version/uMOpc5uV) and [0.8.15](https://modrinth.com/mod/sodium/version/npJ9iftz), separate profiles without the rest of the pack | Both rendered the Modern I and Officer previews, crafted one harness and reported the Glock 17 on the thigh and then the belt. The main bench panel matched the modpack screenshot pixel for pixel. |
 
@@ -73,8 +74,8 @@ logged `GL_INVALID_OPERATION` in `glBindTextureUnit` during startup.
 The cause is unknown. These checks cover rendering and gameplay, not GPU performance.
 
 These runs do not establish support for every intermediate loader build.
-The two-client runs ended before belt removal. Shader packs, active outer
-skin layers in motion and upgrades from other versions remain unverified.
+Shader packs, active outer skin layers in motion and upgrades from other
+versions remain unverified.
 
 ### Running the checks
 

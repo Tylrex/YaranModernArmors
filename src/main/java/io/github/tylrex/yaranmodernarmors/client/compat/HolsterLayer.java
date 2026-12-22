@@ -41,18 +41,21 @@ public final class HolsterLayer extends RenderLayer<AbstractClientPlayer, Player
         if (visual.isEmpty()) return;
         pose.pushPose();
         try {
-            // Measure the thigh holster from the leg pivot and the belt from the torso origin.
+            // TaCZ's fixed pivot sits off the slide centerline. Seat it just inside
+            // the outer wall, measured from the right leg or the torso in model pixels.
             if (view.anchor() == HolsterView.Anchor.RIGHT_THIGH) {
                 getParentModel().rightLeg.translateAndRotate(pose);
-                pose.translate(-2.8 / 16, 1.2 / 16, -.3 / 16);
+                pose.translate(-2.4 / 16, -.1 / 16, .1 / 16);
             } else {
                 getParentModel().body.translateAndRotate(pose);
-                pose.translate(-4.52 / 16, 11.9 / 16, -.3 / 16);
+                pose.translate(-4.12 / 16, 11.0 / 16, -.2 / 16);
+                // The Officer pouch tilts back from the belt.
+                pose.mulPose(Axis.XP.rotationDegrees(9));
             }
             pose.mulPose(Axis.YP.rotationDegrees(90));
             // TaCZ's FIXED view needs a quarter turn to put the muzzle down and grip behind.
             pose.mulPose(Axis.ZP.rotationDegrees(-90));
-            pose.scale(.48f, .48f, .48f);
+            pose.scale(.43f, .43f, .43f);
             Minecraft.getInstance().getItemRenderer().renderStatic(visual, ItemDisplayContext.FIXED, light,
                     OverlayTexture.NO_OVERLAY, pose, buffers, player.level(), player.getId());
         } finally {

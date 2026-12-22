@@ -45,6 +45,26 @@ restore the previous mod set and backup together if saved data changed.
 
 ## Verification
 
+### Results for 0.2.0-beta.9
+
+The Gradle build on NeoForge 21.1.150 passed both JUnit tests. The packaged
+JAR passed all five project GameTests and four local checks on 21.1.268
+with TaCZ. SHA-256:
+`01d2cdccbc2765dd705c4fe602b8b57f3da75fe7ac9dbe265303134c53802850`.
+
+On NeoForge 21.1.268 with GeckoLib 4.9.6, TaCZ 1.2.0-hotfix2 and 3D Skin
+Layers 1.12.0, the Classic client showed the Glock 17 and both Desert Eagle
+variants in the Officer and Modern II holsters. The Desert Eagle also fit
+Field I, Field II and Modern I. All three pistols reached full aim with
+and without the Flamethrower chestplate. Without either optional mod, the
+Classic client rendered both dominant hands and the Officer's bare hand.
+
+On a dedicated server, the Slim client aimed a Glock 17. Both the server
+and the second client recorded full aim. Drawing the pistol cleared the
+holster. The observer saw the reload and the pistol return to the thigh.
+The dropped stack matched the reloaded Glock with 16 rounds, and the
+wearer retained no copy. These checks used the default gun pack.
+
 ### Results for 0.2.0-beta.8
 
 The Gradle build on NeoForge 21.1.150 passed both JUnit tests. JAR SHA-256:

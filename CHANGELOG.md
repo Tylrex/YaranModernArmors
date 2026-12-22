@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-beta.9
+
+TaCZ pistols now sit inside the thigh and Officer belt holsters with the
+grip exposed. In first person, gloves follow the gun's hand pose when you
+aim, instead of tilting away from your hands.
+
+Stop the game and server, replace the JAR on both sides and restart.
+Existing items and settings carry over. No separate resource pack is needed.
+
 ## 0.2.0-beta.8
 
 Gloves now cover the fingertips on seven uniforms. All eight pairs of boots

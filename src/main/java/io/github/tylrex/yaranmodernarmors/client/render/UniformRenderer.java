@@ -2,6 +2,7 @@ package io.github.tylrex.yaranmodernarmors.client.render;
 
 import io.github.tylrex.yaranmodernarmors.YaranModernArmors;
 import io.github.tylrex.yaranmodernarmors.armor.*;
+import io.github.tylrex.yaranmodernarmors.client.compat.TaczHandPose;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -45,17 +46,20 @@ public final class UniformRenderer implements GeoRenderProvider {
     // PlayerRenderer poses an empty hand at age zero. Keep that pose separate from
     // the shared player model, which may still be posed for a third-person view.
     private static final class Arms {
-        static final HumanoidModel<?> RIGHT = pose(true);
-        static final HumanoidModel<?> LEFT = pose(false);
+        static final boolean HAS_TACZ = net.neoforged.fml.ModList.get().isLoaded("tacz");
+        static final HumanoidModel<?> RIGHT = pose(true, true);
+        static final HumanoidModel<?> LEFT = pose(false, true);
+        static final HumanoidModel<?> GUN_RIGHT = pose(true, false);
+        static final HumanoidModel<?> GUN_LEFT = pose(false, false);
 
-        private static HumanoidModel<?> pose(boolean right) {
+        private static HumanoidModel<?> pose(boolean right, boolean bob) {
             var root = HumanoidModel.createMesh(CubeDeformation.NONE, 0).getRoot().bake(64, 64);
             var model = new HumanoidModel<>(root);
             model.young = false;
             model.setAllVisible(false);
             var arm = right ? model.rightArm : model.leftArm;
             arm.visible = true;
-            AnimationUtils.bobModelPart(arm, 0, right ? 1 : -1);
+            if (bob) AnimationUtils.bobModelPart(arm, 0, right ? 1 : -1);
             return model;
         }
     }
@@ -72,7 +76,11 @@ public final class UniformRenderer implements GeoRenderProvider {
         }
 
         var renderer = provider.rendererFor(player);
-        var arm = event.getArm() == HumanoidArm.RIGHT ? Arms.RIGHT : Arms.LEFT;
+        boolean right = event.getArm() == HumanoidArm.RIGHT;
+        var arm = right ? Arms.RIGHT : Arms.LEFT;
+        if (Arms.HAS_TACZ && TaczHandPose.usesStraightArms(player)) {
+            arm = right ? Arms.GUN_RIGHT : Arms.GUN_LEFT;
+        }
         var buffers = event.getMultiBufferSource();
         float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
         renderer.prepForRender(player, stack, EquipmentSlot.CHEST, arm, buffers, partial, 0, 0, 0, 0);

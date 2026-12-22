@@ -70,6 +70,10 @@ the requested chestplate arm in the caller's pose, then lets Minecraft draw
 the hand and skin. A separate neutral pose for each hand prevents a previous
 third-person animation from carrying over. The Officer belt has no sleeves.
 
+TaCZ resets both arm rotations when it renders a gun. In that pass the
+sleeves use straight arms too. For an empty hand they retain Minecraft's
+idle tilt. Check both views after switching hotbar slots.
+
 ### Asset acceptance
 
 For each model, compare stems, bone parents, nonempty cubes by slot, atlas

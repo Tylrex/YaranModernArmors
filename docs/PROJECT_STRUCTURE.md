@@ -25,7 +25,7 @@ YaranModernArmors/
 │   └── client/
 │       ├── BenchScreen.java           Menu controls and client registration
 │       ├── render/UniformRenderer.java
-│       └── compat/HolsterLayer.java   Pistol rendering
+│       └── compat/                    HolsterLayer and TaczHandPose
 ├── src/test/java/<pkg>/armor/LoadoutTest.java
 └── src/gametest/
     ├── java/<pkg>/BenchTests.java

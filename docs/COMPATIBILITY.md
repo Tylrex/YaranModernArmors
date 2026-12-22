@@ -59,8 +59,9 @@ against the previous [display snapshot](ARCHITECTURE.md#holster-visuals) before 
 
 The thigh holster follows the right leg and the Officer belt follows the torso.
 The client draws the base gun in TaCZ's fixed item view, muzzle down. It does
-not mirror custom attachments. Large pistols such as the Desert Eagle can
-extend past the front of the holster.
+not mirror custom attachments. The Glock 17 and both Desert Eagle variants
+fit the Modern II and Officer holsters in the default TaCZ pack. Custom
+packs can use different model sizes or pivots, so their fit may vary.
 
 ### Source references
 

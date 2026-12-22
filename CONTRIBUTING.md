@@ -1,5 +1,16 @@
 # Contributing
 
+## Where to make changes
+
+| Change | Reference | What to verify |
+|---|---|---|
+| Armor balance | [Equipment](docs/ARMOR.md) | Slot totals and mixed sets |
+| Geometry or textures | [Models](docs/MODELS.md) | Classic and Slim on a second player |
+| Optional mods | [Compatibility](docs/COMPATIBILITY.md) | With and without each integration |
+| Package responsibilities | [Architecture](docs/ARCHITECTURE.md) | Client and server ownership |
+
+## Local checks
+
 Run the following from the repository root with Git, [Task 3](https://taskfile.dev/)
 and Python 3.12 on your path:
 
@@ -7,8 +18,10 @@ and Python 3.12 on your path:
 task check
 ```
 
-This checks relative links, armor totals and whitespace in staged and unstaged
+This checks Markdown links, armor totals and whitespace in staged and unstaged
 changes. GitHub Actions runs the link and armor checks on pushes and pull requests.
+
+## Pull requests and bug reports
 
 For balance changes, update the [equipment table](docs/ARMOR.md) and give one
 before-and-after example. For rendering issues, include mod versions, skin type,

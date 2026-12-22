@@ -26,6 +26,21 @@ by 75%, but you'll still burn. Prefer to choose your own protection? The
 
 [Compare all nine sets and helmets](docs/ARMOR.md)
 
+## Repository structure
+
+```text
+YaranModernArmors/
+├── docs/                 Armor, models, compatibility and architecture
+├── scripts/              Link and armor stat checks
+├── .github/workflows/    Automated checks for pushes and pull requests
+├── Taskfile.yml          Local check commands
+└── CONTRIBUTING.md       Setup and reporting guidelines
+```
+
+See the [package layout](docs/ARCHITECTURE.md) for the split between gameplay,
+rendering and optional mods. Run `task check` from the repository root with
+the [contributor tools](CONTRIBUTING.md) installed.
+
 ---
 
 [MIT License](LICENSE) · [Artwork and third-party notices](THIRD_PARTY_NOTICES.md)

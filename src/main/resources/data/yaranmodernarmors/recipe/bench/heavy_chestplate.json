@@ -1,0 +1,30 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:heavy_chestplate",
+  "costs": [
+    {
+      "count": 8,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "count": 6,
+      "ingredient": {
+        "item": "minecraft:diamond"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:ghast_tear"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "minecraft:netherite_ingot"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:field_1_chestplate",
+  "costs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    }
+  ]
+}

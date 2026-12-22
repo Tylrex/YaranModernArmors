@@ -1,0 +1,18 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:field_2_boots",
+  "costs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    }
+  ]
+}

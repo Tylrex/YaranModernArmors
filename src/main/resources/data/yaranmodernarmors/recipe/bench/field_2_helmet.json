@@ -1,0 +1,18 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:field_2_helmet",
+  "costs": [
+    {
+      "count": 3,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "minecraft:white_wool"
+      }
+    }
+  ]
+}

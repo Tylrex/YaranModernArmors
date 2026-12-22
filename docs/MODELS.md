@@ -1,7 +1,7 @@
 # Models and rendering
 
-The separate R6 archive, `yara_armor_r6.zip`, contains 21 geometry files, 13 shared
-textures, `models.json` and a README. Paths below are relative to `assets/yara/`.
+The [R7 archive](CRAFTING.md#workbench-asset-contract) contains 21 armor geometries,
+13 shared armor textures and the bench. Paths are relative to `assets/yara/`.
 
 | Equipment | Base name | Slim geometry |
 |---|---|---|
@@ -26,10 +26,9 @@ Geometry selection never changes item IDs, recipes or [armor values](ARMOR.md).
 
 ## Archive revisions and slot coverage
 
-Compared with R6, `yara_armor_r7.zip` changes only the Classic geometry, Slim
+Compared with R6, R7 changes only the Classic geometry, Slim
 geometry and texture of `yara_scout`, `yara_special` and `yara_heavy`. Keep
-these nine files together. The three banner subjects are unchanged. This is a
-separate armor revision, not part of the [bench archive](CRAFTING.md).
+these nine files together. Use the bench from the same archive.
 
 In both archives only armorHead and armorBody carry Officer cubes. Register the
 cap and harness per the [two-piece rule](ARMOR.md#officer-uniform). Field I and II

@@ -11,6 +11,16 @@ The collection spans nine sets, from a white beret and a simple field harness
 to the sealed suit of a Yaran flamethrower trooper. Four extra helmets come
 in black or white, with a narrow eye slit or a full visor.
 
+## Installation
+
+Install **GeckoLib 4.9.6** and the same Yaran Modern Armors JAR on the client
+and dedicated server. The alpha targets Minecraft 1.21.1 with NeoForge 21.1.150
+and Java 21. See [Build and verification](docs/BUILD.md) for Gradle commands.
+
+At a crafting table, place three wooden slabs above three iron blocks. Open the
+equipment bench, choose a piece and select **Craft**. Materials come from your
+inventory. [View all 38 recipes](docs/RECIPES.md).
+
 ## Choosing your gear
 
 For a quiet approach, the **Ghillie** suit will cut the distance at which

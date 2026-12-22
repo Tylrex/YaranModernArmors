@@ -1,0 +1,30 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:heavy_leggings",
+  "costs": [
+    {
+      "count": 6,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:diamond"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "minecraft:ghast_tear"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:obsidian"
+      }
+    }
+  ]
+}

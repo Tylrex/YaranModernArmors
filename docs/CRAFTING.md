@@ -7,11 +7,11 @@ See [Equipment costs](RECIPES.md) for the 38 bench outputs.
 
 ## Workbench asset contract
 
-Pinned source: `yara_workbench.zip`, SHA-256
-`eac61f6a286fb4f819e74b41fdc3a4dd76e2d9b63b1f88ed1fb0fb17bdece8fa`.
+Pinned source: `yara_final_r7_claw.zip`, SHA-256
+`499c56ddb128bb5f62a9ab48655dfd2a852d6de60be13caf82d3550bcdcb99a3`.
 Keep `source/YaraWorkbench.bbmodel`, the preview and archive outside the JAR.
 
-Import only the four files under `assets/yara/` into `assets/yaranmodernarmors/`.
+Import the four workbench files under `assets/yara/` into `assets/yaranmodernarmors/`.
 Retain the stem `yara_workbench`. Change the namespace in all four blockstate
 variants, the item parent and the block's texture and particle references to
 `yaranmodernarmors:block/yara_workbench`. Use the supplied item model instead of

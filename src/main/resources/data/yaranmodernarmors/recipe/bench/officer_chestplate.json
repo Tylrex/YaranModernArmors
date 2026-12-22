@@ -1,0 +1,30 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:officer_chestplate",
+  "costs": [
+    {
+      "count": 8,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    },
+    {
+      "count": 6,
+      "ingredient": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    {
+      "count": 10,
+      "ingredient": {
+        "item": "minecraft:diamond"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:netherite_ingot"
+      }
+    }
+  ]
+}

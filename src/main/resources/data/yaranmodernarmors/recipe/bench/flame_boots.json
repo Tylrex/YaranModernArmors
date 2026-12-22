@@ -1,0 +1,24 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:flame_boots",
+  "costs": [
+    {
+      "count": 3,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:magma_cream"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    }
+  ]
+}

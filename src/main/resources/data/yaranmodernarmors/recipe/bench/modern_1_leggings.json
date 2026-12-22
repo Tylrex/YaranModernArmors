@@ -1,0 +1,24 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:modern_1_leggings",
+  "costs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:string"
+      }
+    }
+  ]
+}

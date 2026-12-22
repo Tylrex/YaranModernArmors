@@ -1,8 +1,9 @@
 # Project structure
 
 The [README](../README.md#package-structure) summarizes the Java packages. This tree specifies
-where the implementation belongs. Only documentation, its checks and the banner
-exist today. Add each source with its behavior, never as an empty placeholder.
+the target layout. The alpha keeps block registration in the entry point,
+the block in BenchBlock, gameplay events in EquipmentEvents and model selection
+in UniformRenderer. Config, data providers and optional holster packages are reserved.
 
 One Gradle project, one mod ID `yaranmodernarmors`, one Java package
 `io.github.tylrex.yaranmodernarmors` (abbreviated as `<pkg>` below).

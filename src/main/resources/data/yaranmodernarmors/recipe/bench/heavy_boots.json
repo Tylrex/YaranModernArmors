@@ -1,0 +1,30 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:heavy_boots",
+  "costs": [
+    {
+      "count": 3,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:diamond"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:obsidian"
+      }
+    }
+  ]
+}

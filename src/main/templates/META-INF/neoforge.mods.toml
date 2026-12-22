@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT (code); artwork excluded"
+[[mods]]
+modId="yaranmodernarmors"
+version="${mod_version}"
+displayName="Yaran Modern Armors"
+authors="Tylrex"
+credits="Original idea by Y0m1"
+description="Military uniforms and armor inspired by Yara."
+[[dependencies.yaranmodernarmors]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.yaranmodernarmors]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.150,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.yaranmodernarmors]]
+modId="geckolib"
+type="required"
+versionRange="[${gecko_version}]"
+ordering="NONE"
+side="BOTH"

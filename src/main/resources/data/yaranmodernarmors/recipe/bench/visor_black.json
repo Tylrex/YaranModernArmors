@@ -1,0 +1,30 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:visor_black",
+  "costs": [
+    {
+      "count": 5,
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "minecraft:black_wool"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:glass"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "minecraft:diamond"
+      }
+    }
+  ]
+}

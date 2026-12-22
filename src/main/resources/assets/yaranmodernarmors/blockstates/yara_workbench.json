@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "yaranmodernarmors:block/yara_workbench",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "yaranmodernarmors:block/yara_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "yaranmodernarmors:block/yara_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "yaranmodernarmors:block/yara_workbench",
+      "y": 270
+    }
+  }
+}

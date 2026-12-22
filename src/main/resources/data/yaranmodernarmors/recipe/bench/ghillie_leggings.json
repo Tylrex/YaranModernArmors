@@ -1,0 +1,24 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:ghillie_leggings",
+  "costs": [
+    {
+      "count": 6,
+      "ingredient": {
+        "item": "minecraft:vine"
+      }
+    },
+    {
+      "count": 3,
+      "ingredient": {
+        "item": "minecraft:moss_block"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    }
+  ]
+}

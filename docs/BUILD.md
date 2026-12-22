@@ -1,7 +1,8 @@
 # Build and verification
 
-This is the Gradle build contract. Only `task check` is runnable in the current
-checkout. Do not publish a documentation checkout as a playable mod.
+Use JDK 21. Run `./gradlew build` for the JAR and JUnit tests, then
+`./gradlew runGameTestServer` for the in-world bench test. On Windows use
+`.\gradlew.bat`. Check the server's required-test summary before recording a pass.
 
 ## Toolchain
 

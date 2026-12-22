@@ -1,0 +1,65 @@
+package io.github.tylrex.yaranmodernarmors.bench;
+
+import io.github.tylrex.yaranmodernarmors.YaranModernArmors;
+import io.github.tylrex.yaranmodernarmors.registry.ModBench;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.Level;
+
+public final class BenchMenu extends AbstractContainerMenu {
+    public final List<RecipeHolder<BenchRecipe>> recipes;
+    private final Inventory inventory;
+    private final BlockPos pos;
+    private final Level level;
+    private long lastCraft = Long.MIN_VALUE;
+
+    public BenchMenu(int id, Inventory inventory, BlockPos pos) {
+        super(ModBench.MENU.get(), id);
+        this.inventory = inventory;
+        this.pos = pos;
+        level = inventory.player.level();
+        var list = level.getRecipeManager().getAllRecipesFor(ModBench.TYPE.get()).stream()
+                .sorted(Comparator.comparing(r -> r.id().toString())).toList();
+        recipes = list.size() > 128 ? List.of() : list;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return player == inventory.player && player.level() == level && level.getBlockState(pos).is(YaranModernArmors.BENCH.get())
+                && player.distanceToSqr(pos.getCenter()) <= 64;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int index) {
+        if (level.isClientSide || player.containerMenu != this || !stillValid(player) || player.isSpectator()
+                || index < 0 || index >= recipes.size() || lastCraft == level.getGameTime()) return false;
+        var holder = recipes.get(index);
+        if (level.getRecipeManager().byKey(holder.id()).orElse(null) != holder) return false;
+        var before = inventory.items.stream().map(ItemStack::copy).toList();
+        var counts = holder.value().plan(before);
+        if (counts == null) return false;
+        for (int i = 0; i < counts.length; i++) {
+            if (!ItemStack.matches(before.get(i), inventory.getItem(i))) return false;
+        }
+        lastCraft = level.getGameTime();
+        boolean inserted = false;
+        for (int i = 0; i < counts.length; i++) {
+            if (!inserted && counts[i] == 0) {
+                inventory.setItem(i, new ItemStack(holder.value().output()));
+                inserted = true;
+            } else if (counts[i] != before.get(i).getCount()) {
+                inventory.setItem(i, before.get(i).copyWithCount(counts[i]));
+            }
+        }
+        inventory.setChanged();
+        player.inventoryMenu.broadcastChanges();
+        return true;
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
+}

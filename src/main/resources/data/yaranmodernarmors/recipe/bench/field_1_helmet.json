@@ -1,0 +1,18 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:field_1_helmet",
+  "costs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:white_wool"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    }
+  ]
+}

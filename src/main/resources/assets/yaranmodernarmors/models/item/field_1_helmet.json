@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "yaranmodernarmors:item/field_1_helmet"
+  }
+}

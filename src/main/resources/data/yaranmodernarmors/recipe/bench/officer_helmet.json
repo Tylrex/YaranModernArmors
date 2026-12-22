@@ -1,0 +1,30 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:officer_helmet",
+  "costs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:black_wool"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    {
+      "count": 5,
+      "ingredient": {
+        "item": "minecraft:diamond"
+      }
+    },
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "minecraft:emerald_block"
+      }
+    }
+  ]
+}

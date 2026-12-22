@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+group = 'io.github.tylrex'
+version = mod_version
+base.archivesName = 'yaranmodernarmors'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    mavenCentral()
+}
+sourceSets {
+    gametest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+neoForge {
+    version = neo_version
+    runs {
+        client { client() }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'yaranmodernarmors'
+        }
+        data { data() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods {
+        yaranmodernarmors {
+            sourceSet sourceSets.main
+            if (gradle.startParameter.taskNames.any { it.endsWith('runGameTestServer') }) {
+                sourceSet sourceSets.gametest
+            }
+        }
+    }
+}
+dependencies {
+    implementation 'maven.modrinth:geckolib:k7D9pAsm'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+test {
+    useJUnitPlatform()
+    classpath += sourceSets.main.runtimeClasspath
+}
+tasks.named('runGameTestServer') { dependsOn gametestClasses }
+processResources {
+    def metadata = [mod_version: mod_version, gecko_version: gecko_version]
+    inputs.properties metadata
+    from('src/main/templates') { expand metadata }
+}
+jar { archiveVersion = mod_version + '+mc1.21.1' }

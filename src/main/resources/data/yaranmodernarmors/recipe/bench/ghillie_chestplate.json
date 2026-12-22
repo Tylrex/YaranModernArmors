@@ -1,0 +1,24 @@
+{
+  "type": "yaranmodernarmors:equipment",
+  "output": "yaranmodernarmors:ghillie_chestplate",
+  "costs": [
+    {
+      "count": 8,
+      "ingredient": {
+        "item": "minecraft:vine"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:moss_block"
+      }
+    },
+    {
+      "count": 3,
+      "ingredient": {
+        "item": "minecraft:leather"
+      }
+    }
+  ]
+}

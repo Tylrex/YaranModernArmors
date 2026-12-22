@@ -65,7 +65,13 @@ Glock 17 from thigh to belt and gave 25 armor. A Modern II armor stand
 showed all four pieces before and after a resource reload. The subsequent
 Officer inventory preview showed the cap and belt, and all six skin meshes
 reported visible. This singleplayer check used Mesa llvmpipe without shaders.
-The multiplayer results below refer to beta.5.
+
+On a 21.1.150 dedicated server with GeckoLib 4.9.6 and neither optional mod,
+a player crafted a Field I Harness and reconnected. Client and server agreed
+on one harness, 28 of the original 32 iron ingots and 28 of 32 leather.
+The Officer uniform still gave 25 armor after reconnecting. Removing the
+belt left 3 armor from the cap on both sides. No holster appeared.
+The two-player tests below used beta.5.
 
 ### Results for 0.2.0-beta.5
 

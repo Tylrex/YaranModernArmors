@@ -4,6 +4,30 @@ These are acceptance criteria, not completed test runs. Use the class locations 
 [Project structure](PROJECT_STRUCTURE.md). The current `task check` validates
 documentation, not runtime behavior.
 
+## Test selection and isolation
+
+Run graphical clients inside a VM or hidden from launch. Keep the host desktop,
+focus, mouse and keyboard available to the user. If isolation is unavailable,
+record the blocked scenario instead of launching a visible window.
+
+Select tests by the behavior at risk. Use JUnit for pure rules, GameTest for
+world interactions and a real Minecraft client for visuals and multiplayer.
+Reserve the full version matrix for releases or compatibility changes. Repeat
+a passing run only after a relevant change or a new failure.
+
+## Runtime acceptance
+
+Use the [installation profiles](COMPATIBILITY.md#installation-requirements)
+with the same packaged JAR. Verify both before claiming support.
+
+- **Singleplayer:** create a world, craft at the bench, equip the result, save
+  and reopen. Check the item, model and attributes after loading.
+- **Dedicated server:** start without client-only mods. Join from two clients,
+  equip and remove armor, then reconnect. Check the observer's view against
+  the wearer's equipment and the server's attributes.
+- **Modpack:** run the affected scenario in an isolated copy of a real target
+  modpack. Record its version and mod list. Keep original worlds untouched.
+
 ## Deterministic tests
 
 | Test | Input | Expected result |

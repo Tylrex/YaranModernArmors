@@ -28,6 +28,10 @@ when ownership changes. Use the [test matrix](docs/TESTING.md) to select relevan
 
 ## Verification
 
+Use one JAR for singleplayer and dedicated multiplayer. Follow the
+[isolation and test selection rules](docs/TESTING.md#test-selection-and-isolation):
+run graphical clients only inside a VM or hidden from launch, without taking focus.
+
 Run `task check` and review the diff. For mod changes, also run the Gradle build
 and relevant [compatibility checks](docs/COMPATIBILITY.md). Distinguish build
 results from gameplay tests and report skipped checks.

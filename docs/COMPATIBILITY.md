@@ -7,6 +7,21 @@ range depends on the NeoForge APIs and GeckoLib version used by each release.
 See [version evidence](BUILD.md), [TaCZ](integrations/TACZ.md),
 [3D Skin Layers](integrations/SKIN_LAYERS.md) and the [test matrix](TESTING.md).
 
+## Installation requirements
+
+Use one Yaran Modern Armors JAR for both sides. The mod registers items, a
+block and a menu, so multiplayer requires a modded client and server.
+
+| Mode | Required installation |
+|---|---|
+| Singleplayer | Install the mod and GeckoLib in the NeoForge client profile. Its integrated server uses the same installation. |
+| Dedicated multiplayer | Install the same mod build and matching GeckoLib version in the server's mods folder and on every joining NeoForge client. |
+
+The dedicated server handles recipes, inventory, attributes and effects without
+loading screens or renderers. Clients handle models and the bench screen.
+Keep 3D Skin Layers on clients only. For the optional TaCZ profile, install
+compatible TaCZ builds on both sides.
+
 ## Integration requirements
 
 | Profile | Expected behavior |

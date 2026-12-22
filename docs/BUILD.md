@@ -66,6 +66,13 @@ points in diamond armor and 0.75 in the Flamethrower suit. Both retained
 60 fire ticks. A Wither and a Warden each saw a Ghillie wearer at the
 normal visibility multiplier of 1.0.
 
+On NeoForge 21.1.233 with TaCZ 1.2.0-hotfix2 the packaged beta.6 JAR
+passed the five repository GameTests and four local server checks.
+All nine uniforms matched the [armor guide](ARMOR.md) for armor, toughness,
+movement speed and per-piece durability. Equipping iron boots with the
+Officer uniform changed armor/toughness from 25/10 to 15/5, including the
+boots. Removing them restored 25/10.
+
 On 21.1.268 with GeckoLib 4.9.6, Sodium 0.8.15, TaCZ 1.2.0-hotfix2 and
 3D Skin Layers 1.12.0, a Slim player crafted one Field I Harness for four
 iron ingots and four leather. Switching from Modern I to Officer moved the

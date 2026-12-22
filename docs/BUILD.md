@@ -45,6 +45,22 @@ restore the previous mod set and backup together if saved data changed.
 
 ## Verification
 
+### Results for 0.2.0-beta.10
+
+Both JUnit tests passed on NeoForge 21.1.150. The packaged JAR passed five
+project GameTests and four local checks with TaCZ on 21.1.268. SHA-256:
+`44af6452c8f6eb47381268a887f7efb0bd59f2153979fb812f11e6789c98438c`.
+
+On a dedicated server, a second client saw the same Glock 17 move from the
+Officer belt to the Modern II thigh holster. The Flamethrower pouch sat
+behind the belt, clear of the grip. The Desert Eagle also cleared the pouch
+with Field I, Field II, Modern I and Modern II leggings. The full
+Flamethrower suit showed no thigh pistol.
+
+The wearer used a Slim skin. Both clients ran NeoForge 21.1.268, GeckoLib
+4.9.6, TaCZ 1.2.0-hotfix2 and 3D Skin Layers 1.12.0. For Classic, we checked
+the pouch and holster geometry in the JAR only.
+
 ### Results for 0.2.0-beta.9
 
 The Gradle build on NeoForge 21.1.150 passed both JUnit tests. The packaged

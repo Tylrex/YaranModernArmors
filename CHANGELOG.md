@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-beta.10
+
+The Flamethrower chestplate's right pouch now sits at the back of the belt.
+This leaves room for a holstered TaCZ pistol when you wear Field I, Field II,
+Modern I or Modern II leggings, on both Classic and Slim skins.
+
+Stop the game and server, replace the JAR on both sides and restart.
+Existing items and settings carry over. No separate resource pack is needed.
+
 ## 0.2.0-beta.9
 
 TaCZ pistols now sit inside the thigh and Officer belt holsters with the

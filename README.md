@@ -49,6 +49,10 @@ io.github.tylrex.yaranmodernarmors
 [Full source and resource tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Equipment bench](docs/CRAFTING.md) · [Contributing](CONTRIBUTING.md)
 
+## Credits
+
+Original idea by **Y0m1**.
+
 ---
 
 [MIT License](LICENSE) · [Artwork and third-party notices](THIRD_PARTY_NOTICES.md)

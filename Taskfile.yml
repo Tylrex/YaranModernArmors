@@ -1,12 +1,70 @@
 version: '3'
 
+vars:
+  GRADLE: '{{if eq OS "windows"}}".\gradlew.bat"{{else}}./gradlew{{end}}'
+  PYTHON: '{{if eq OS "windows"}}python{{else}}python3{{end}}'
+  COMPAT_NEO: '21.1.233'
+
 tasks:
   default:
+    silent: true
     cmds:
       - task --list
+
   check:
-    desc: Check documentation links, armor totals and equipment recipes
+    desc: Check documentation, armor totals, recipes and Git whitespace
     cmds:
-      - python scripts/check_docs.py
+      - '{{.PYTHON}} scripts/check_docs.py'
       - git diff --check
       - git diff --cached --check
+
+  build:
+    desc: Run JUnit and build the mod JAR in build/libs
+    cmds:
+      - '{{.GRADLE}} build {{.CLI_ARGS}}'
+
+  test:
+    desc: Run JUnit without starting Minecraft
+    cmds:
+      - '{{.GRADLE}} test {{.CLI_ARGS}}'
+
+  verify:
+    desc: Run repository checks and build the mod without starting Minecraft
+    cmds:
+      - task: check
+      - task: build
+
+  gametest:
+    desc: Run the NeoForge GameTest server
+    cmds:
+      - '{{.GRADLE}} runGameTestServer {{.CLI_ARGS}}'
+
+  gametest:tacz:
+    desc: Run GameTests with TaCZ
+    cmds:
+      - '{{.GRADLE}} runGameTestServer -PwithTacz -Pneo_version={{.COMPAT_NEO | shellQuote}} {{.CLI_ARGS}}'
+
+  client:
+    desc: Start the development client
+    cmds:
+      - '{{.GRADLE}} runClient {{.CLI_ARGS}}'
+
+  client:compat:
+    desc: Start the client with TaCZ and 3D Skin Layers
+    cmds:
+      - '{{.GRADLE}} runClient -PwithTacz -PwithLayers -Pneo_version={{.COMPAT_NEO | shellQuote}} {{.CLI_ARGS}}'
+
+  server:
+    desc: Start the dedicated development server without a GUI
+    cmds:
+      - '{{.GRADLE}} runServer {{.CLI_ARGS}}'
+
+  server:tacz:
+    desc: Start the dedicated development server with TaCZ
+    cmds:
+      - '{{.GRADLE}} runServer -PwithTacz -Pneo_version={{.COMPAT_NEO | shellQuote}} {{.CLI_ARGS}}'
+
+  data:
+    desc: Run the NeoForge data generators
+    cmds:
+      - '{{.GRADLE}} runData {{.CLI_ARGS}}'

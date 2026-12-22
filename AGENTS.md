@@ -7,5 +7,7 @@
   Isolate optional dependencies and preserve registry IDs and saved data.
 - Keep [armor stats](docs/ARMOR.md), [recipes](docs/RECIPES.md) and
   [models](docs/MODELS.md) in sync. Check [asset rights](THIRD_PARTY_NOTICES.md).
-- Run `task check`. For mod changes, build and run the relevant
+- Keep `Taskfile.yml` and [Task shortcuts](docs/BUILD.md#task-shortcuts) in sync
+  when build commands, checks or run profiles change.
+- Run `task check` for documentation or `task verify` for mod changes. Run the relevant
   [tests](docs/BUILD.md#verification). Report skipped checks.

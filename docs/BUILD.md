@@ -4,6 +4,28 @@ Use JDK 21. Run `./gradlew build` for the JAR and JUnit tests, then
 `./gradlew runGameTestServer` for the in-world tests. On Windows use
 `.\gradlew.bat`. Check the server's required-test summary before recording a pass.
 
+## Task shortcuts
+
+Run `task` in the repository root to list commands. [Task 3](https://taskfile.dev/)
+selects the Gradle Wrapper for your OS. Set `JAVA_HOME` to your JDK 21 directory
+if the default Java installation is older.
+
+| Command | What it runs |
+|---|---|
+| `task check` | Documentation, armor totals, recipes and Git whitespace |
+| `task test` | JUnit only |
+| `task build` | Gradle build, including JUnit and the JAR in `build/libs/` |
+| `task verify` | `check` followed by `build`, without starting Minecraft |
+| `task gametest` / `task gametest:tacz` | GameTest server without or with TaCZ |
+| `task client` / `task client:compat` | Development client without optional mods or with TaCZ and 3D Skin Layers |
+| `task server` / `task server:tacz` | Dedicated server without or with TaCZ, both without a GUI |
+| `task data` | NeoForge data generation |
+
+The three TaCZ profiles default to NeoForge 21.1.233. To use another build,
+run, for example, `task client:compat COMPAT_NEO=21.1.268`. Use the same
+override for `server:tacz` when testing multiplayer. Pass Gradle options after
+`--`, for example `task build -- --offline` with cached dependencies.
+
 ## Toolchain
 
 Use JDK 21, Mojang mappings and the [NeoForge 1.21.1 ModDevGradle MDK](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle).

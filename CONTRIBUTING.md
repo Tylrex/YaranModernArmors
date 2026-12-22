@@ -24,6 +24,10 @@ task check
 This checks local Markdown links, armor totals, [recipe coverage](docs/RECIPES.md)
 and Git whitespace. CI runs the documentation checks on pushes and pull requests.
 
+For mod changes, use JDK 21 and run `task verify` to include JUnit and the JAR
+build. See [Task shortcuts](docs/BUILD.md#task-shortcuts) for GameTests and
+client and server profiles.
+
 ## Pull requests and bug reports
 
 For balance changes, update the [equipment table](docs/ARMOR.md) and give one

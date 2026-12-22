@@ -8,6 +8,8 @@ uses one Gradle project and one ID, `yaranmodernarmors`. Below, `<pkg>` is
 YaranModernArmors/
 ├── build.gradle, settings.gradle, gradle.properties
 ├── gradlew, gradlew.bat, gradle/wrapper/
+├── Taskfile.yml                       Local checks, builds and development runs
+├── scripts/check_docs.py              Documentation and equipment checks
 ├── .github/workflows/docs.yml
 ├── src/main/templates/META-INF/neoforge.mods.toml
 ├── src/main/java/<pkg>/

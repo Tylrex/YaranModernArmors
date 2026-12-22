@@ -2,7 +2,8 @@
 
 <p align="center">
   <a href="docs/ARMOR.md">Armor guide</a> ·
-  <a href="docs/COMPATIBILITY.md">Mod compatibility</a>
+  <a href="docs/COMPATIBILITY.md">Mod compatibility</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 **Yaran Modern Armors** is a collection of military uniforms for Minecraft Java

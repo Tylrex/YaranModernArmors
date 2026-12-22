@@ -66,6 +66,16 @@ showed all four pieces before and after a resource reload. The subsequent
 Officer inventory preview showed the cap and belt, and all six skin meshes
 reported visible. This singleplayer check used Mesa llvmpipe without shaders.
 
+In [Optimized FPS 3.1.24](https://modrinth.com/modpack/optimized-fps/version/oujrOAVO)
+with its bundled Sodium 0.8.13, the same beta.6 JAR rendered Modern I on
+a Slim player and Modern II on an armor stand. Crafting one Field I Harness
+left 28 iron ingots and 28 leather from 32 of each. Equipping both Officer
+pieces awarded **The Honor Is Yours**, showed the Glock on the belt and
+gave 25 armor. The full pack again logged `GL_INVALID_OPERATION` in
+`glBindTextureUnit` during startup on llvmpipe. The cause is unresolved.
+The test VM came under memory pressure during the full pack's resource
+reload. Only pre-reload results are confirmed for this profile.
+
 On a 21.1.150 dedicated server with GeckoLib 4.9.6 and neither optional mod,
 a player crafted a Field I Harness and reconnected. Client and server agreed
 on one harness, 28 of the original 32 iron ingots and 28 of 32 leather.
@@ -157,7 +167,11 @@ optional flags for the base profile. Do not install Skin Layers on a server.
 
 Select tests by the behavior at risk. Use JUnit for pure rules, GameTest for
 world interactions and a real Minecraft client for visuals and multiplayer.
-Use the full matrix for releases or changes to compatibility.
+Check compatibility as part of each affected change. For armor rendering,
+compare the base profile with Sodium and 3D Skin Layers. For holsters, use
+TaCZ with a second player watching. For shared gameplay, include a dedicated
+server and a client without optional mods. Run the full matrix for releases
+or when a change crosses multiple integrations.
 
 ### Runtime acceptance
 

@@ -11,6 +11,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import io.github.tylrex.yaranmodernarmors.config.ServerConfig;
 import java.util.List;
 
 @Mod(YaranModernArmors.ID)
@@ -22,7 +23,13 @@ public final class YaranModernArmors {
     public static final net.neoforged.neoforge.registries.DeferredBlock<BenchBlock> BENCH = BLOCKS.register("yara_workbench",
             () -> new BenchBlock(BlockBehaviour.Properties.of().strength(3).noOcclusion().requiresCorrectToolForDrops()));
 
-    public YaranModernArmors(IEventBus bus) {
+    public YaranModernArmors(IEventBus bus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, ServerConfig.SPEC);
+        bus.addListener(ServerConfig::changed);
+        bus.addListener(io.github.tylrex.yaranmodernarmors.network.HolsterView::register);
+        if (net.neoforged.fml.ModList.get().isLoaded("tacz")) {
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(new io.github.tylrex.yaranmodernarmors.compat.tacz.HolsterTracker());
+        }
         for (ArmorCatalog set : ArmorCatalog.values()) {
             var material = MATERIALS.register(set.id, () -> new ArmorMaterial(set.defense,
                     set == ArmorCatalog.OFFICER ? 25 : 0, SoundEvents.ARMOR_EQUIP_IRON,

@@ -1,0 +1,22 @@
+{
+  "parent": "yaranmodernarmors:equipment/modern",
+  "display": {
+    "icon": {
+      "id": "yaranmodernarmors:ghillie_helmet"
+    },
+    "title": {
+      "translate": "advancements.yaranmodernarmors.ghillie.title"
+    },
+    "description": {
+      "translate": "advancements.yaranmodernarmors.ghillie.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

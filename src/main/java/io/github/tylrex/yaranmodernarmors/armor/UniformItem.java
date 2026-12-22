@@ -1,6 +1,11 @@
 package io.github.tylrex.yaranmodernarmors.armor;
 
 import java.util.function.Consumer;
+import java.util.List;
+import java.math.BigDecimal;
+import io.github.tylrex.yaranmodernarmors.config.ServerConfig;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 import io.github.tylrex.yaranmodernarmors.client.render.UniformRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.*;
@@ -14,6 +19,34 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class UniformItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public final ArmorCatalog uniform;
+
+    private static String number(double value) {
+        return BigDecimal.valueOf(value).setScale(2, java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
+        super.appendHoverText(stack, context, lines, flags);
+        var rules = ServerConfig.get();
+        double penalty = Loadout.penalty(uniform);
+        if (penalty < 0) lines.add(Component.translatable("tooltip.yaranmodernarmors.penalty", number(-100 * penalty)).withStyle(ChatFormatting.RED));
+        var bonus = switch (uniform) {
+            case MODERN_1, MODERN_2 -> Component.translatable("tooltip.yaranmodernarmors.speed",
+                    number(100 * (uniform == ArmorCatalog.MODERN_1 ? rules.modern1() : rules.modern2())));
+            case HEAVY, SPECIAL -> Component.translatable("tooltip.yaranmodernarmors.recovery",
+                    number(rules.health()), number(rules.delay() / 20.0), number(rules.interval() / 20.0));
+            case GHILLIE -> Component.translatable("tooltip.yaranmodernarmors.stealth", number(100 * (1 - rules.detection())));
+            case FLAME -> Component.translatable("tooltip.yaranmodernarmors.heat", number(100 * (1 - rules.heat())));
+            case OFFICER -> Component.translatable("tooltip.yaranmodernarmors.officer");
+            default -> null;
+        };
+        if (bonus != null) lines.add(bonus.withStyle(ChatFormatting.AQUA));
+    }
+
+    @Override
+    public boolean isEnchantable(ItemStack stack) {
+        return uniform == ArmorCatalog.OFFICER && super.isEnchantable(stack);
+    }
 
     public UniformItem(Holder<ArmorMaterial> material, Type type, ArmorCatalog uniform) {
         super(material, type, new Properties().durability(type.getDurability(uniform.durability)));

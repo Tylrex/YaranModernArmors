@@ -13,6 +13,41 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public class BenchTests {
     @GameTest(template = "empty")
+    public static void holsters(GameTestHelper test) {
+        var player = test.makeMockPlayer(GameType.SURVIVAL);
+        var level = test.getLevel();
+        var id = net.minecraft.resources.ResourceLocation.parse("tacz:glock_17");
+        var view = new io.github.tylrex.yaranmodernarmors.network.HolsterView(player.getId(), player.getUUID(),
+                io.github.tylrex.yaranmodernarmors.network.HolsterView.Anchor.RIGHT_THIGH, id);
+        var buffer = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), level.registryAccess());
+        try {
+            var codec = io.github.tylrex.yaranmodernarmors.network.HolsterView.CODEC;
+            codec.encode(buffer, view);
+            test.assertTrue(view.equals(codec.decode(buffer)), "Holster snapshot changed in transit");
+        } finally {
+            buffer.release();
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("tacz")) TaczCheck.verify(test, player, id);
+        test.succeed();
+    }
+
+    private static class TaczCheck {
+        static void verify(GameTestHelper test, net.minecraft.world.entity.player.Player player,
+                           net.minecraft.resources.ResourceLocation id) {
+            var gun = com.tacz.guns.api.item.builder.GunItemBuilder.create().setId(id).setAmmoCount(5).build(player.registryAccess());
+            var rifle = com.tacz.guns.api.item.builder.GunItemBuilder.create()
+                    .setId(net.minecraft.resources.ResourceLocation.parse("tacz:ak47")).build(player.registryAccess());
+            var before = gun.copy();
+            player.getInventory().setItem(1, rifle);
+            player.getInventory().setItem(2, gun);
+            test.assertTrue(id.equals(io.github.tylrex.yaranmodernarmors.compat.tacz.TaczPistols.select(player)), "Pistol selection failed");
+            player.getInventory().selected = 2;
+            test.assertTrue(io.github.tylrex.yaranmodernarmors.compat.tacz.TaczPistols.select(player) == null, "Drawn pistol still visible");
+            test.assertTrue(ItemStack.matches(before, player.getInventory().getItem(2)), "Pistol changed");
+        }
+    }
+
+    @GameTest(template = "empty")
     public static void equipment(GameTestHelper test) {
         BlockPos pos = new BlockPos(1, 1, 1);
         test.setBlock(pos, YaranModernArmors.BENCH.get());
@@ -36,6 +71,18 @@ public class BenchTests {
         test.assertTrue(overlap.plan(List.of(new ItemStack(Items.RED_WOOL), new ItemStack(Items.WHITE_WOOL))) != null,
                 "Generic ingredient consumed the only exact match");
         test.assertTrue(overlap.plan(List.of(new ItemStack(Items.RED_WOOL))) == null, "Double reservation");
+        var full = List.of(new ItemStack(Items.RED_WOOL, 64), new ItemStack(Items.LEATHER, 64),
+                new ItemStack(Items.GOLD_INGOT, 64));
+        test.assertTrue(recipe.plan(full) == null, "Output has no free slot");
+        var split = new java.util.ArrayList<>(full);
+        split.add(new ItemStack(Items.LEATHER, 2));
+        int[] plan = recipe.plan(split);
+        test.assertTrue(plan != null && plan[3] == 0 && plan[1] == 64, "Small stack could free an output slot");
+        test.assertTrue(menu.slots.size() == 36, "Recipe previews cannot be real slots");
+        menu.quickMoveStack(player, 27);
+        test.assertTrue(inv.getItem(0).isEmpty() && inv.countItem(Items.RED_WOOL) == 2, "Shift-click lost inventory");
+        test.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
+        test.assertTrue(!menu.stillValid(player), "Removed bench remained active");
         test.succeed();
     }
 }

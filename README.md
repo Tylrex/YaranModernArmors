@@ -14,12 +14,18 @@ in black or white, with a narrow eye slit or a full visor.
 ## Installation
 
 Install **GeckoLib 4.9.6** and the same Yaran Modern Armors JAR on the client
-and dedicated server. The alpha targets Minecraft 1.21.1 with NeoForge 21.1.150
+and dedicated server. The beta targets Minecraft 1.21.1 with NeoForge 21.1.150 or later in the 21.1 series
 and Java 21. See [Build and verification](docs/BUILD.md) for Gradle commands.
 
 At a crafting table, place three wooden slabs above three iron blocks. Open the
 equipment bench, choose a piece and select **Craft**. Materials come from your
-inventory. [View all 38 recipes](docs/RECIPES.md).
+inventory. Red cells mark missing ingredients. Hover over an ingredient to compare
+your stock with the recipe. [View all 38 recipes](docs/RECIPES.md).
+
+Open a bench to unlock the **Yaran Modern Armors** advancement tab. Earn eight
+advancements by crafting gear, wearing uniforms, recovering health and surviving
+a fire hit. With [TaCZ](docs/COMPATIBILITY.md#tacz-holsters), keep a pistol on
+your hotbar to display it on Field or Modern leggings or on the Officer belt.
 
 ## Choosing your gear
 
@@ -38,22 +44,23 @@ by 75%, but you'll still burn. Prefer to choose your own protection? The
 
 ## Package structure
 
-Planned layout under `src/main/java/io/github/tylrex/yaranmodernarmors/`:
+Under `src/main/java/io/github/tylrex/yaranmodernarmors/`:
 
 ```text
 io.github.tylrex.yaranmodernarmors
 ├── YaranModernArmors.java   NeoForge entry point and event registration
-├── registry/                Armor items, equipment bench and recipe types
+├── BenchBlock.java          Workbench placement, collision and opening
+├── EquipmentAdvancements.java  Server advancement awards
+├── registry/                Bench menu and recipe types
 ├── armor/                   Armor stats, equipment slots and set matching
 ├── effects/                 Recovery, camouflage and heat protection
-├── bench/                   Bench block, menu and crafting rules
+├── bench/                   Menu and crafting rules
 ├── config/                  Server balance settings
 ├── compat/tacz/             Pistol selection and holster tracking
 ├── network/                 Holster updates for nearby players
-├── client/                  Client setup and bench screen
-│   ├── render/              GeckoLib models, poses and armor layers
-│   └── compat/              Holstered weapon rendering
-└── data/                    Recipe, loot, tag and item model generation
+└── client/                  Client setup and bench screen
+    ├── render/              GeckoLib models, poses and armor layers
+    └── compat/              Holstered weapon rendering
 ```
 
 [Full source and resource tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·

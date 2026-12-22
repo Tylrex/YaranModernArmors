@@ -1,0 +1,22 @@
+{
+  "parent": "yaranmodernarmors:equipment/root",
+  "display": {
+    "icon": {
+      "id": "yaranmodernarmors:field_1_chestplate"
+    },
+    "title": {
+      "translate": "advancements.yaranmodernarmors.first.title"
+    },
+    "description": {
+      "translate": "advancements.yaranmodernarmors.first.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

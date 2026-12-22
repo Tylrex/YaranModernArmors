@@ -70,6 +70,24 @@ public record BenchRecipe(List<Cost> costs, Item output) implements Recipe<Recip
             }
         }
         for (int count : free) if (count == 0) return free;
+        // Consolidate the payment in one compatible stack when all slots were occupied.
+        for (int target = 0; target < slots.size(); target++) {
+            int needed = free[target];
+            int[] alternative = free.clone();
+            for (int cost = 0; cost < costs.size() && needed > 0; cost++) {
+                if (slots.get(target).hasCraftingRemainingItem() || !costs.get(cost).ingredient.test(slots.get(target))) continue;
+                for (int source = 0; source < slots.size() && needed > 0; source++) {
+                    if (source == target) continue;
+                    int moved = Math.min(needed, used[cost][source]);
+                    alternative[source] += moved;
+                    needed -= moved;
+                }
+            }
+            if (needed == 0) {
+                alternative[target] = 0;
+                return alternative;
+            }
+        }
         return null;
     }
 

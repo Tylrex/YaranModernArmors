@@ -28,8 +28,11 @@ a valid tool drops one bench without any viewer's inventory.
 
 One transient BenchMenu per viewer. No block entity, shared input slots or
 persistent storage. Right-click on the server opens the menu with its block
-position. Register BenchScreen on the client. Use a scrollable list on the left,
-output preview and owned/required counts on the right, and one Craft button.
+position. The client displays a scrollable recipe book beside a 3×3 ingredient
+preview, output and Craft button. Red cells indicate missing materials. Hover for
+owned/required counts. Only the inventory and hotbar below are interactive slots.
+Shift-click moves items between those two sections. The ingredient layout is a
+guide: crafting consumes the listed counts directly from the player's inventory.
 The preview is not a removable stack. Disable the button when costs are unmet.
 
 Recipe type and serializer: `yaranmodernarmors:equipment`. Each recipe has a

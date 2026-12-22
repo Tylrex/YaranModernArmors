@@ -1,0 +1,22 @@
+{
+  "parent": "yaranmodernarmors:equipment/root",
+  "display": {
+    "icon": {
+      "id": "yaranmodernarmors:modern_1_helmet"
+    },
+    "title": {
+      "translate": "advancements.yaranmodernarmors.modern.title"
+    },
+    "description": {
+      "translate": "advancements.yaranmodernarmors.modern.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

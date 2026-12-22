@@ -21,21 +21,32 @@ public final class BenchMenu extends AbstractContainerMenu {
         super(ModBench.MENU.get(), id);
         this.inventory = inventory;
         this.pos = pos;
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 9; col++) {
+                addSlot(new Slot(inventory, 9 + row * 9 + col, 104 + col * 18, 113 + row * 18));
+            }
+        }
+        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 104 + col * 18, 171));
         level = inventory.player.level();
         var list = level.getRecipeManager().getAllRecipesFor(ModBench.TYPE.get()).stream()
                 .sorted(Comparator.comparing(r -> r.id().toString())).toList();
+        if (list.size() > 128) com.mojang.logging.LogUtils.getLogger().error("Too many equipment recipes: {} (maximum 128)", list.size());
         recipes = list.size() > 128 ? List.of() : list;
+        if (!recipes.isEmpty()) io.github.tylrex.yaranmodernarmors.EquipmentAdvancements.award(inventory.player, "root");
     }
+
+    public boolean at(BlockPos location) { return pos.equals(location); }
 
     @Override
     public boolean stillValid(Player player) {
         return player == inventory.player && player.level() == level && level.getBlockState(pos).is(YaranModernArmors.BENCH.get())
-                && player.distanceToSqr(pos.getCenter()) <= 64;
+                && player.distanceToSqr(pos.getCenter()) <= 64 && !recipes.isEmpty()
+                && level.getRecipeManager().byKey(recipes.getFirst().id()).orElse(null) == recipes.getFirst();
     }
 
     @Override
     public boolean clickMenuButton(Player player, int index) {
-        if (level.isClientSide || player.containerMenu != this || !stillValid(player) || player.isSpectator()
+        if (level.isClientSide || player.containerMenu != this || !stillValid(player) || player.isSpectator() || !getCarried().isEmpty()
                 || index < 0 || index >= recipes.size() || lastCraft == level.getGameTime()) return false;
         var holder = recipes.get(index);
         if (level.getRecipeManager().byKey(holder.id()).orElse(null) != holder) return false;
@@ -56,10 +67,22 @@ public final class BenchMenu extends AbstractContainerMenu {
             }
         }
         inventory.setChanged();
-        player.inventoryMenu.broadcastChanges();
+        io.github.tylrex.yaranmodernarmors.EquipmentAdvancements.award(player, "first");
+        broadcastChanges();
         return true;
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
+    public ItemStack quickMoveStack(Player player, int index) {
+        if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        Slot slot = slots.get(index);
+        ItemStack stack = slot.getItem();
+        if (stack.isEmpty()) return ItemStack.EMPTY;
+        ItemStack original = stack.copy();
+        if (!moveItemStackTo(stack, index < 27 ? 27 : 0, index < 27 ? 36 : 27, false)) return ItemStack.EMPTY;
+        if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
+        else slot.setChanged();
+        slot.onTake(player, stack);
+        return original;
+    }
 }

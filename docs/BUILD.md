@@ -7,8 +7,8 @@ Use JDK 21. Run `./gradlew build` for the JAR and JUnit tests, then
 ## Toolchain
 
 Use JDK 21, Mojang mappings and the [NeoForge 1.21.1 ModDevGradle MDK](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle).
-The inspected template uses Gradle 9.2.1, ModDevGradle 2.0.151 and NeoForge
-21.1.268. Pin the wrapper checksum. Centralize mod and dependency versions in
+The project uses Gradle 9.2.1, ModDevGradle 2.0.148 and NeoForge
+21.1.150. Pin the wrapper checksum. Centralize mod and dependency versions in
 `gradle.properties`. Expand metadata from `src/main/templates`. One distributable
 JAR contains both sides. Keep GeckoLib external and required, TaCZ optional and
 compile-only where imported, and Skin Layers in the client test profile only.
@@ -32,8 +32,8 @@ passes. Distribution metadata must match the [tested combinations](BUILD.md#veri
 
 The wrapper must expose `clean build`, `runData`, `runClient`, `runServer` and
 `runGameTestServer`. Use `gradlew.bat` on Windows and `./gradlew` on Unix.
-Wire the development GameTest source set only into test runs. CI regenerates
-resources, checks for tracked and untracked drift, runs tests and inspects the JAR
+The GameTest source set is loaded only by the GameTest server. CI checks the
+documentation. Before release run the game tests and inspect the JAR
 for the mod descriptor, English translations and assets. Reject test classes,
 embedded dependencies, source artwork and local configs.
 
@@ -44,6 +44,11 @@ known issues and migration notes to the release. Test upgrades on a copied world
 restore the previous mod set and backup together if saved data changed.
 
 ## Verification
+
+Run `./gradlew runGameTestServer -PwithTacz -Pneo_version=21.1.233` to exercise
+Glock 17 selection with an AK-47 also on the hotbar. For the client use
+`./gradlew runClient -PwithTacz -PwithLayers -Pneo_version=21.1.233`. Omit both
+optional flags for the base profile. Do not install Skin Layers on a server.
 
 Select tests by the behavior at risk. Use JUnit for pure rules, GameTest for
 world interactions and a real Minecraft client for visuals and multiplayer.

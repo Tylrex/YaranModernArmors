@@ -1,0 +1,22 @@
+{
+  "parent": "yaranmodernarmors:equipment/field",
+  "display": {
+    "icon": {
+      "id": "yaranmodernarmors:officer_helmet"
+    },
+    "title": {
+      "translate": "advancements.yaranmodernarmors.officer.title"
+    },
+    "description": {
+      "translate": "advancements.yaranmodernarmors.officer.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # Build and verification
 
 Use JDK 21. Run `./gradlew build` for the JAR and JUnit tests, then
-`./gradlew runGameTestServer` for the in-world bench test. On Windows use
+`./gradlew runGameTestServer` for the in-world tests. On Windows use
 `.\gradlew.bat`. Check the server's required-test summary before recording a pass.
 
 ## Toolchain
@@ -44,6 +44,18 @@ known issues and migration notes to the release. Test upgrades on a copied world
 restore the previous mod set and backup together if saved data changed.
 
 ## Verification
+
+### Results for 0.2.0-beta.6
+
+On NeoForge 21.1.150 without optional mods, both JUnit tests and all five
+required GameTests passed. The enchanting table applied an offer to each
+Officer piece, and the anvil accepted a Protection I book. The Modern II
+helmet and white visor rejected both methods. All four pieces accepted iron
+repairs and could be renamed without repairing them.
+
+The JAR has SHA-256 `248a30d29402db45ce5169194acacf1feb5e175677a09805c8ad68049d134c77`.
+Only the Officer enchantment tags and version metadata differ from beta.5.
+The client and multiplayer results below refer to beta.5.
 
 ### Results for 0.2.0-beta.5
 

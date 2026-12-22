@@ -40,6 +40,8 @@ pieces give a 7.5% penalty and retain recovery. No piece adds knockback resistan
 - **Mobility:** Speed bonuses require all four pieces of the same Modern uniform.
 - **Enchantments:** Only Officer pieces accept enchantments at a table or from
   books on an anvil. Other pieces have zero enchantability.
+- **Repairs:** Use iron ingots on an anvil to repair any piece. You can rename
+  equipment even if it cannot take enchantments.
 
 ## Standalone helmets
 

@@ -29,6 +29,7 @@ YaranModernArmors/
 ├── src/test/java/<pkg>/armor/LoadoutTest.java
 └── src/gametest/
     ├── java/<pkg>/BenchTests.java
+    ├── java/<pkg>/EnchantingTests.java
     └── resources/data/<id>/structure/empty.nbt
 ```
 
@@ -48,7 +49,8 @@ src/main/resources/
     ├── <id>/recipe/bench/<item>.json
     ├── <id>/recipe/yara_workbench.json
     ├── <id>/loot_table/blocks/yara_workbench.json
-    └── minecraft/tags/block/mineable/pickaxe.json
+    ├── minecraft/tags/block/mineable/pickaxe.json
+    └── minecraft/tags/item/enchantable/    Officer enchantment categories
 ```
 
 ## Localization

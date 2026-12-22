@@ -75,6 +75,14 @@ Use vanilla equipment tracking for worn stacks, attribute updates for speed and
 armor, NeoForge server config sync for settings and recipe sync for bench costs.
 Never send a second copy of the inventory or a per-tick armor packet.
 
+### Tooltip settings
+
+NeoForge sends the config file during connection. The file can contain a rejected
+edit, so the server sends its effective settings on login and after a valid
+change via `yaranmodernarmors:balance_view` v1. Clients use this snapshot only for
+tooltips and discard it when the server config unloads. Install the same mod
+version on both sides; builds before beta.4 lack this channel.
+
 ### Bench actions
 
 Use the vanilla menu button channel. On open, freeze a list of eligible recipe IDs

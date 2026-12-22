@@ -19,16 +19,17 @@ public record Loadout(ArmorCatalog head, ArmorCatalog chest, ArmorCatalog legs, 
     private static boolean special(ArmorCatalog set) { return set == SPECIAL || set == HEAVY; }
 
     public double speed() {
-        if (full(MODERN_1)) return ServerConfig.get().modern1();
-        if (full(MODERN_2)) return ServerConfig.get().modern2();
-        return penalty(head) + penalty(chest) + penalty(legs) + penalty(feet);
+        var rules = ServerConfig.get();
+        if (full(MODERN_1)) return rules.modern1();
+        if (full(MODERN_2)) return rules.modern2();
+        return penalty(head, rules) + penalty(chest, rules) + penalty(legs, rules) + penalty(feet, rules);
     }
 
-    public static double penalty(ArmorCatalog set) {
-        if (set == SPECIAL) return ServerConfig.get().special() / 4;
-        if (set == HEAVY) return ServerConfig.get().heavy() / 4;
-        if (set == FLAME) return ServerConfig.get().flame() / 4;
-        if (set == VISOR_WHITE || set == VISOR_BLACK) return ServerConfig.get().visor();
+    static double penalty(ArmorCatalog set, ServerConfig.Rules rules) {
+        if (set == SPECIAL) return rules.special() / 4;
+        if (set == HEAVY) return rules.heavy() / 4;
+        if (set == FLAME) return rules.flame() / 4;
+        if (set == VISOR_WHITE || set == VISOR_BLACK) return rules.visor();
         return 0;
     }
 }

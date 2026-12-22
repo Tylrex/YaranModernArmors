@@ -1,6 +1,8 @@
 package io.github.tylrex.yaranmodernarmors;
 
 import io.github.tylrex.yaranmodernarmors.bench.*;
+import io.github.tylrex.yaranmodernarmors.config.ServerConfig.Rules;
+import io.github.tylrex.yaranmodernarmors.network.BalanceView;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -12,6 +14,29 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder(YaranModernArmors.ID)
 @PrefixGameTestTemplate(false)
 public class BenchTests {
+    @GameTest(template = "empty")
+    public static void balance(GameTestHelper test) {
+        var rules = new Rules(.11, .12, -.13, -.14, -.15, -.16, 55, 66, 2.5, .77, .88, false);
+        var buffer = new net.minecraft.network.RegistryFriendlyByteBuf(
+                io.netty.buffer.Unpooled.buffer(), test.getLevel().registryAccess());
+        try {
+            BalanceView.CODEC.encode(buffer, new BalanceView(rules));
+            test.assertTrue(rules.equals(BalanceView.CODEC.decode(buffer).rules()) && !buffer.isReadable(),
+                    "Tooltip rules changed in transit");
+            buffer.readerIndex(0);
+            buffer.setDouble(0, Double.NaN);
+            try {
+                BalanceView.CODEC.decode(buffer);
+                test.fail("Non-finite mobility accepted");
+            } catch (IllegalArgumentException expected) {
+                test.assertTrue(expected.getMessage().contains("mobility.modern_1"), "Unexpected validation error");
+            }
+        } finally {
+            buffer.release();
+        }
+        test.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void holsters(GameTestHelper test) {
         var player = test.makeMockPlayer(GameType.SURVIVAL);

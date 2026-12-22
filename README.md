@@ -57,7 +57,7 @@ io.github.tylrex.yaranmodernarmors
 ├── bench/                   Menu and crafting rules
 ├── config/                  Server balance settings
 ├── compat/tacz/             Pistol selection and holster tracking
-├── network/                 Holster updates for nearby players
+├── network/                 Balance settings and holster updates
 └── client/                  Client setup and bench screen
     ├── render/              GeckoLib models, poses and armor layers
     └── compat/              Holstered weapon rendering

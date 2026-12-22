@@ -63,7 +63,12 @@ public final class EquipmentEvents {
         if (event.getSlot().isArmor()) reconcile(event.getEntity());
     }
 
-    @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e) { reconcile(e.getEntity()); }
+    @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer player) {
+            reconcile(player);
+            io.github.tylrex.yaranmodernarmors.network.BalanceView.send(player);
+        }
+    }
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e) { reconcile(e.getEntity()); }
     @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (e.getEntity() instanceof ServerPlayer player) reload(player, true);

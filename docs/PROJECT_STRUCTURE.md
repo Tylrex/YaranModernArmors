@@ -20,6 +20,7 @@ YaranModernArmors/
 │   ├── effects/EquipmentEvents.java   Attributes, recovery, heat and detection
 │   ├── config/ServerConfig.java       Synced balance rules
 │   ├── compat/tacz/                   TaczPistols and HolsterTracker
+│   ├── network/BalanceView.java       Effective settings for tooltips
 │   ├── network/HolsterView.java       Clientbound visual snapshot
 │   └── client/
 │       ├── BenchScreen.java           Menu controls and client registration

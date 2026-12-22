@@ -26,6 +26,7 @@ public final class YaranModernArmors {
     public YaranModernArmors(IEventBus bus, net.neoforged.fml.ModContainer container) {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, ServerConfig.SPEC);
         bus.addListener(ServerConfig::changed);
+        bus.addListener(io.github.tylrex.yaranmodernarmors.network.BalanceView::register);
         bus.addListener(io.github.tylrex.yaranmodernarmors.network.HolsterView::register);
         if (net.neoforged.fml.ModList.get().isLoaded("tacz")) {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(new io.github.tylrex.yaranmodernarmors.compat.tacz.HolsterTracker());

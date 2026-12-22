@@ -3,7 +3,7 @@ package io.github.tylrex.yaranmodernarmors.armor;
 import java.util.function.Consumer;
 import java.util.List;
 import java.math.BigDecimal;
-import io.github.tylrex.yaranmodernarmors.config.ServerConfig;
+import io.github.tylrex.yaranmodernarmors.network.BalanceView;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import io.github.tylrex.yaranmodernarmors.client.render.UniformRenderer;
@@ -27,8 +27,8 @@ public final class UniformItem extends ArmorItem implements GeoItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
         super.appendHoverText(stack, context, lines, flags);
-        var rules = ServerConfig.get();
-        double penalty = Loadout.penalty(uniform);
+        var rules = BalanceView.tooltipRules();
+        double penalty = Loadout.penalty(uniform, rules);
         if (penalty < 0) lines.add(Component.translatable("tooltip.yaranmodernarmors.penalty", number(-100 * penalty)).withStyle(ChatFormatting.RED));
         var bonus = switch (uniform) {
             case MODERN_1, MODERN_2 -> Component.translatable("tooltip.yaranmodernarmors.speed",

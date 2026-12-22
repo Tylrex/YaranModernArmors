@@ -1,6 +1,7 @@
 package io.github.tylrex.yaranmodernarmors.config;
 
 import io.github.tylrex.yaranmodernarmors.effects.EquipmentEvents;
+import io.github.tylrex.yaranmodernarmors.network.BalanceView;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -24,7 +25,22 @@ public final class ServerConfig {
 
     public record Rules(double modern1, double modern2, double special, double heavy, double flame,
                         double visor, int delay, int interval, double health, double detection,
-                        double heat, boolean holster) {}
+                        double heat, boolean holster) {
+        // The config reader and clientbound codec share the same bounds.
+        public Rules {
+            MODERN1.check(modern1);
+            MODERN2.check(modern2);
+            SPECIAL.check(special);
+            HEAVY.check(heavy);
+            FLAME.check(flame);
+            VISOR.check(visor);
+            DELAY.check(delay);
+            INTERVAL.check(interval);
+            HEALTH.check(health);
+            DETECTION.check(detection);
+            HEAT.check(heat);
+        }
+    }
 
     public static final Rules DEFAULTS = new Rules(.05, .03, -.05, -.10, -.07, -.02, 160, 120, 1, .65, .25, true);
     private static volatile Rules current = DEFAULTS;
@@ -39,11 +55,14 @@ public final class ServerConfig {
 
     private record Setting(String path, ModConfigSpec.ConfigValue<Object> value, double min, double max) {
         double get() {
-            if (value.get() instanceof Number number) {
-                double input = number.doubleValue();
-                if (Double.isFinite(input) && input >= min && input <= max) return input;
+            if (value.get() instanceof Number number) return number.doubleValue();
+            throw new IllegalArgumentException(path + " must be a number");
+        }
+
+        void check(double input) {
+            if (!Double.isFinite(input) || input < min || input > max) {
+                throw new IllegalArgumentException(path + " must be a finite number between " + min + " and " + max);
             }
-            throw new IllegalArgumentException(path + " must be a finite number between " + min + " and " + max);
         }
 
         int ticks() {
@@ -67,6 +86,7 @@ public final class ServerConfig {
         if (event.getConfig().getSpec() != SPEC) return;
         if (event instanceof ModConfigEvent.Unloading) {
             current = DEFAULTS;
+            BalanceView.clear();
             return;
         }
         Rules next;
@@ -79,9 +99,11 @@ public final class ServerConfig {
         Rules old = current;
         current = next;
         var server = ServerLifecycleHooks.getCurrentServer();
-        if (server != null && event instanceof ModConfigEvent.Reloading) {
-            server.execute(() -> server.getPlayerList().getPlayers().forEach(player ->
-                    EquipmentEvents.reload(player, old.delay != next.delay || old.interval != next.interval)));
+        if (server != null && event instanceof ModConfigEvent.Reloading && !old.equals(next)) {
+            server.execute(() -> server.getPlayerList().getPlayers().forEach(player -> {
+                EquipmentEvents.reload(player, old.delay != next.delay || old.interval != next.interval);
+                BalanceView.send(player);
+            }));
         }
     }
 }

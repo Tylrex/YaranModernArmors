@@ -73,7 +73,7 @@ public class BenchTests {
     }
 
     @GameTest(template = "empty")
-    public static void equipment(GameTestHelper test) {
+    public static void craftEveryUniformPiece(GameTestHelper test) {
         BlockPos pos = new BlockPos(1, 1, 1);
         test.setBlock(pos, YaranModernArmors.BENCH.get());
         var player = test.makeMockPlayer(GameType.SURVIVAL);
@@ -82,6 +82,35 @@ public class BenchTests {
         var menu = new BenchMenu(1, inv, test.absolutePos(pos));
         player.containerMenu = menu;
         test.assertTrue(menu.recipes.size() == 38, "Missing equipment recipes");
+        // Use the same menu throughout, with one request per server tick.
+        var sequence = test.startSequence();
+        for (var holder : menu.recipes) {
+            sequence.thenExecuteAfter(1, () -> {
+                inv.clearContent();
+                int slot = 0;
+                for (var cost : holder.value().costs()) {
+                    var choices = cost.ingredient().getItems();
+                    test.assertTrue(choices.length > 0, "Unresolved ingredient in " + holder.id());
+                    inv.setItem(slot++, choices[0].copyWithCount(cost.count()));
+                }
+                test.assertTrue(menu.clickMenuButton(player, menu.recipes.indexOf(holder)), "Cannot craft " + holder.id());
+                var remaining = inv.items.stream().filter(stack -> !stack.isEmpty()).toList();
+                test.assertTrue(remaining.size() == 1 && remaining.getFirst().getCount() == 1
+                        && remaining.getFirst().is(holder.value().output()), "Incorrect transaction for " + holder.id());
+            });
+        }
+        sequence.thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void equipment(GameTestHelper test) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        test.setBlock(pos, YaranModernArmors.BENCH.get());
+        var player = test.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(test.absolutePos(pos).getCenter());
+        var inv = player.getInventory();
+        var menu = new BenchMenu(1, inv, test.absolutePos(pos));
+        player.containerMenu = menu;
         var holder = menu.recipes.stream().filter(r -> r.id().getPath().equals("bench/modern_1_helmet")).findFirst().orElseThrow();
         var recipe = holder.value();
         int index = menu.recipes.indexOf(holder);

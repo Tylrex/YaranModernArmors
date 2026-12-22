@@ -3,6 +3,7 @@ package io.github.tylrex.yaranmodernarmors;
 import io.github.tylrex.yaranmodernarmors.bench.*;
 import io.github.tylrex.yaranmodernarmors.config.ServerConfig.Rules;
 import io.github.tylrex.yaranmodernarmors.network.BalanceView;
+import io.github.tylrex.yaranmodernarmors.network.HolsterView;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -42,13 +43,36 @@ public class BenchTests {
         var player = test.makeMockPlayer(GameType.SURVIVAL);
         var level = test.getLevel();
         var id = net.minecraft.resources.ResourceLocation.parse("tacz:glock_17");
-        var view = new io.github.tylrex.yaranmodernarmors.network.HolsterView(player.getId(), player.getUUID(),
-                io.github.tylrex.yaranmodernarmors.network.HolsterView.Anchor.RIGHT_THIGH, id);
+        var view = new HolsterView(player.getId(), player.getUUID(), HolsterView.Anchor.RIGHT_THIGH, id);
         var buffer = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), level.registryAccess());
         try {
-            var codec = io.github.tylrex.yaranmodernarmors.network.HolsterView.CODEC;
+            var codec = HolsterView.CODEC;
+            var empty = new HolsterView(player.getId(), player.getUUID(), HolsterView.Anchor.NONE, null);
+            codec.encode(buffer, empty);
             codec.encode(buffer, view);
-            test.assertTrue(view.equals(codec.decode(buffer)), "Holster snapshot changed in transit");
+            test.assertTrue(empty.equals(codec.decode(buffer)) && view.equals(codec.decode(buffer))
+                    && !buffer.isReadable(), "Holster snapshots changed in transit");
+            buffer.clear();
+            buffer.writeVarInt(player.getId());
+            buffer.writeUUID(player.getUUID());
+            buffer.writeVarInt(HolsterView.Anchor.values().length);
+            try {
+                codec.decode(buffer);
+                test.fail("Unknown holster anchor accepted");
+            } catch (ArrayIndexOutOfBoundsException expected) {
+                // FriendlyByteBuf.readEnum rejects an unknown ordinal.
+            }
+            buffer.clear();
+            buffer.writeVarInt(player.getId());
+            buffer.writeUUID(player.getUUID());
+            buffer.writeEnum(HolsterView.Anchor.BELT);
+            buffer.writeUtf("tacz:" + "a".repeat(252));
+            try {
+                codec.decode(buffer);
+                test.fail("Oversized gun ID accepted");
+            } catch (io.netty.handler.codec.DecoderException expected) {
+                // The ID exceeds the protocol limit by one character.
+            }
         } finally {
             buffer.release();
         }
@@ -120,6 +144,20 @@ public class BenchTests {
         inv.setItem(2, new ItemStack(Items.GOLD_INGOT, 2));
         test.assertTrue(menu.clickMenuButton(player, index) && !menu.clickMenuButton(player, index), "Duplicate craft");
         test.assertTrue(inv.countItem(recipe.output()) == 1 && inv.countItem(Items.GOLD_INGOT) == 1, "Incorrect payment");
+        // A second viewer has independent payment and cooldown state at the same block.
+        var other = test.makeMockPlayer(GameType.SURVIVAL);
+        other.setPos(player.position());
+        var second = other.getInventory();
+        second.setItem(0, new ItemStack(Items.RED_WOOL, 2));
+        second.setItem(1, new ItemStack(Items.LEATHER, 2));
+        second.setItem(2, new ItemStack(Items.GOLD_INGOT));
+        var stale = new BenchMenu(2, second, test.absolutePos(pos));
+        var current = new BenchMenu(3, second, test.absolutePos(pos));
+        other.containerMenu = current;
+        test.assertTrue(!stale.clickMenuButton(other, index) && current.clickMenuButton(other, index),
+                "Reopening the bench did not isolate the active menu");
+        test.assertTrue(second.countItem(recipe.output()) == 1 && second.countItem(Items.GOLD_INGOT) == 0
+                && inv.countItem(Items.GOLD_INGOT) == 1, "Viewers shared inventory state");
         var overlap = new BenchRecipe(List.of(new BenchRecipe.Cost(Ingredient.of(Items.RED_WOOL, Items.WHITE_WOOL), 1),
                 new BenchRecipe.Cost(Ingredient.of(Items.RED_WOOL), 1)), recipe.output());
         test.assertTrue(overlap.plan(List.of(new ItemStack(Items.RED_WOOL), new ItemStack(Items.WHITE_WOOL))) != null,
@@ -136,7 +174,7 @@ public class BenchTests {
         menu.quickMoveStack(player, 27);
         test.assertTrue(inv.getItem(0).isEmpty() && inv.countItem(Items.RED_WOOL) == 2, "Shift-click lost inventory");
         test.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR);
-        test.assertTrue(!menu.stillValid(player), "Removed bench remained active");
+        test.assertTrue(!menu.stillValid(player) && !current.stillValid(other), "Removed bench remained active");
         test.succeed();
     }
 }

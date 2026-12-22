@@ -97,6 +97,25 @@ The mean differences were +0.41 MiB of heap and +0.36 MiB of working set.
 These measurements overlap; do not add them. They describe idle overhead,
 not peak use, per-player cost or a recommended server memory limit.
 
+In a separate 21.1.268 GameTest with TaCZ, 32 NeoForge fake players wore
+Special Forces gear. The recovery map and a test instance of the holster
+tracker each held 32 entries. Calling both logout handlers brought both
+counts to zero while the test still held all player references. This checks
+cleanup, not throughput with 32 connected clients. The two-client session
+above ran with a 384 MiB heap limit.
+
+#### Client memory
+
+One singleplayer run per profile compared iron armor without Yaran against
+Modern II with Yaran in the Slim inventory preview. Both used the same flat
+world seed, NeoForge 21.1.268, GeckoLib 4.9.6 and a 1,200 MiB G1 heap limit.
+The live Java objects in the Yaran run occupied 2.10 MiB more initially,
+2.48 MiB more after one resource reload and 3.67 MiB more after two.
+These totals include the integrated server and exclude native memory.
+The baked model count stayed at 21. The cube count went from 750 to 802
+and remained at 802 on the second reload. Two reloads cannot establish
+long-term memory stability.
+
 ### Results for 0.2.0-beta.5
 
 Minecraft 1.21.1, Java 21, GeckoLib 4.9.6. The packaged JAR from `25fec68`

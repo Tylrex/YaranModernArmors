@@ -22,7 +22,7 @@ equipment bench, choose a piece and select **Craft**. Materials come from your
 inventory. Red cells mark missing ingredients. Hover over an ingredient to compare
 your stock with the recipe. [View all 38 recipes](docs/RECIPES.md).
 
-Open a bench to unlock the **Yaran Modern Armors** advancement tab. Earn eight
+Open a bench to unlock the **Armor of Yara** advancement tab. Earn eight
 advancements by crafting gear, wearing uniforms, recovering health and surviving
 a fire hit. With [TaCZ](docs/COMPATIBILITY.md#tacz-holsters), keep a pistol on
 your hotbar to display it on Field or Modern leggings or on the Officer belt.
@@ -66,9 +66,10 @@ io.github.tylrex.yaranmodernarmors
 [Full source and resource tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Equipment bench](docs/CRAFTING.md) · [Contributing](CONTRIBUTING.md)
 
-## Credits
+## Credits and contact
 
-Original idea by **Y0m1**.
+- Developer: **Tylrex** (Discord: `wufus42`)
+- Original idea: **Y0m1**
 
 ---
 

@@ -7,15 +7,10 @@ See [Equipment costs](RECIPES.md) for the 38 bench outputs.
 
 ## Workbench asset contract
 
-Pinned source: `yara_final_r7_claw.zip`, SHA-256
-`499c56ddb128bb5f62a9ab48655dfd2a852d6de60be13caf82d3550bcdcb99a3`.
-Keep `source/YaraWorkbench.bbmodel`, the preview and archive outside the JAR.
-
-Import the four workbench files under `assets/yara/` into `assets/yaranmodernarmors/`.
-Retain the stem `yara_workbench`. Change the namespace in all four blockstate
-variants, the item parent and the block's texture and particle references to
-`yaranmodernarmors:block/yara_workbench`. Use the supplied item model instead of
-generating a duplicate. The block and item ID is `yaranmodernarmors:yara_workbench`.
+The block and item share the ID `yaranmodernarmors:yara_workbench`. All four
+blockstate variants and the item model reference the same block model,
+`yaranmodernarmors:block/yara_workbench`. The particle and block textures use
+the same path under `textures/block/`.
 
 The static Java model has 39 elements within 0–16 on each axis, base center
 (8, 0, 8), a 128 × 128 atlas and no rig. The drawers and red plate face north

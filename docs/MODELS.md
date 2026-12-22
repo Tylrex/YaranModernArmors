@@ -1,7 +1,8 @@
 # Models and rendering
 
-The [R7 archive](CRAFTING.md#workbench-asset-contract) contains 21 armor geometries,
-13 shared armor textures and the bench. Paths are relative to `assets/yara/`.
+The mod includes 21 armor geometries, 13 armor textures and a separate
+[equipment bench](CRAFTING.md#workbench-asset-contract). Paths are relative
+to `assets/yaranmodernarmors/`.
 
 | Equipment | Base name | Slim geometry |
 |---|---|---|
@@ -24,13 +25,9 @@ texture, `textures/armor/yara_scout.png`.
 Use the wearer's skin, even when the viewer has a different arm width.
 Geometry selection never changes item IDs, recipes or [armor values](ARMOR.md).
 
-## Archive revisions and slot coverage
+## Slot coverage
 
-Compared with R6, R7 changes only the Classic geometry, Slim
-geometry and texture of `yara_scout`, `yara_special` and `yara_heavy`. Keep
-these nine files together. Use the bench from the same archive.
-
-In both archives only armorHead and armorBody carry Officer cubes. Register the
+Only `armorHead` and `armorBody` carry Officer cubes. Register the
 cap and harness per the [two-piece rule](ARMOR.md#officer-uniform). Field I and II
 have asymmetric leg geometry; do not mirror the holster automatically. Standalone
 helmets use head geometry only. See [rendering checks](MODELS.md#armor-rendering).
@@ -68,7 +65,7 @@ separately from GeckoLib geometry.
 
 ### Asset acceptance
 
-For every archive, compare stems, bone parents, nonempty cubes by slot, atlas
+For each model, compare stems, bone parents, nonempty cubes by slot, atlas
 sizes and Classic/Slim pairs with the catalog. Inspect crouching, sprinting,
 swimming and aiming from both sides. Do not substitute an older texture for a
 new model. Missing required geometry blocks that piece; a missing optional gun

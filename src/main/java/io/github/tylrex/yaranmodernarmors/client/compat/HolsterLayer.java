@@ -41,7 +41,7 @@ public final class HolsterLayer extends RenderLayer<AbstractClientPlayer, Player
         if (visual.isEmpty()) return;
         pose.pushPose();
         try {
-            // R7: right thigh is measured from the leg pivot; belt from the torso origin.
+            // Measure the thigh holster from the leg pivot and the belt from the torso origin.
             if (view.anchor() == HolsterView.Anchor.RIGHT_THIGH) {
                 getParentModel().rightLeg.translateAndRotate(pose);
                 pose.translate(-2.8 / 16, 1.2 / 16, -.3 / 16);

@@ -45,6 +45,30 @@ restore the previous mod set and backup together if saved data changed.
 
 ## Verification
 
+### Results for 0.2.0-beta.5
+
+Minecraft 1.21.1, Java 21, GeckoLib 4.9.6. The packaged JAR from `25fec68`
+has SHA-256 `61634bf9da987dd7f67b914c5abba3bcadb88cf424817dc776c97e2eb7abb799`.
+The client runs below used TaCZ 1.2.0-hotfix2 and 3D Skin Layers 1.12.0.
+The dedicated server used TaCZ without Skin Layers.
+
+| NeoForge | Scenario | Observed result |
+|---|---|---|
+| 21.1.150 | Gradle build and GameTest server at `ed9d3e5` | JUnit and all four required GameTests passed, including all 38 recipes in one bench session. |
+| 21.1.268 | Two clients on a dedicated server | The observer saw the Glock 17 on the right thigh. The holster cleared on draw and showed the pistol again after tracking resumed. Officer gear moved it to the belt. A separate Slim run confirmed the helmet strap and thigh view from the side. |
+| 21.1.268 | [Optimized FPS 3.1.24](https://modrinth.com/modpack/optimized-fps/version/oujrOAVO), integrated server | The armor preview and bench rendered. One Field I Harness cost four leather and four iron ingots. Officer gear gave 25 armor. The software renderer logged OpenGL errors during startup. |
+| 21.1.268 | [Sodium 0.8.13](https://modrinth.com/mod/sodium/version/uMOpc5uV) and [0.8.15](https://modrinth.com/mod/sodium/version/npJ9iftz), separate profiles without the rest of the pack | Both rendered the Modern I and Officer previews, crafted one harness and reported the Glock 17 on the thigh and then the belt. The main bench panel matched the modpack screenshot pixel for pixel. |
+
+The client used Mesa llvmpipe without a shader pack. Only the full pack
+logged `GL_INVALID_OPERATION` in `glBindTextureUnit` during startup.
+The cause is unknown. These checks cover rendering and gameplay, not GPU performance.
+
+These runs do not establish support for every intermediate loader build.
+The multiplayer runs ended before belt removal. Shader packs, active outer
+skin layers in motion and upgrades from older worlds remain unverified.
+
+### Running the checks
+
 Run `./gradlew runGameTestServer -PwithTacz -Pneo_version=21.1.233` to exercise
 Glock 17 selection with an AK-47 also on the hotbar. For the client use
 `./gradlew runClient -PwithTacz -PwithLayers -Pneo_version=21.1.233`. Omit both

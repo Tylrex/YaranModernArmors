@@ -24,11 +24,14 @@ texture, `textures/armor/yara_scout.png`.
 Use the wearer's skin, even when the viewer has a different arm width.
 Geometry selection never changes item IDs, recipes or [armor values](ARMOR.md).
 
-## R6 slot coverage
+## Archive revisions and slot coverage
 
-In the supplied Officer geometry only armorHead and armorBody carry cubes.
-The four-slot stat table therefore needs either matching leg and boot assets
-or an explicitly revised slot distribution. Do not silently ship invisible pieces
-or redistribute protection. Check the replacement archive before registration.
-Field I and II have asymmetric leg geometry; do not mirror the holster automatically.
-Standalone helmets use head geometry only. See [rendering checks](RENDERING.md).
+Compared with R6, `yara_armor_r7.zip` changes only the Classic geometry, Slim
+geometry and texture of `yara_scout`, `yara_special` and `yara_heavy`. Keep
+these nine files together. The three banner subjects are unchanged. This is a
+separate armor revision, not part of the [bench archive](CRAFTING.md).
+
+In both archives only armorHead and armorBody carry Officer cubes. Register the
+cap and harness per the [two-piece rule](ARMOR.md#officer-uniform). Field I and II
+have asymmetric leg geometry; do not mirror the holster automatically. Standalone
+helmets use head geometry only. See [rendering checks](RENDERING.md).

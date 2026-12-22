@@ -10,6 +10,7 @@ documentation, not runtime behavior.
 |---|---|---|
 | LoadoutTest | Every set, empty slots, wrong slot, mixed Modern | Totals match [Armor](ARMOR.md); no mixed speed bonus |
 | LoadoutTest | Two standard and two heavy Special Forces pieces | Recovery active, speed −7.5%; visor removes recovery |
+| LoadoutTest | Officer pair, add boots, remove boots twice | 25/10, then 13/5 plus boots, then 25/10 once |
 | RecoveryTest | Equip at tick 0, damage at 159 | No heal at 160; first heal at 319, next at 439; removal cancels |
 | BenchRecipeTest | Generic and exact ingredients overlap, one unit missing | Find a valid assignment if one exists; never double-count |
 | HolsterViewTest | Empty, valid, invalid anchor, oversized ID | Round-trip valid values; reject invalid data without changing state |

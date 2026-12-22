@@ -1,25 +1,28 @@
 # Equipment bench
 
 Craft the bench at a vanilla crafting table. The separate bench makes uniforms
-and helmets. The proposed recipe interprets wooden panels as slabs: three
-`#minecraft:wooden_slabs` across the top, three iron blocks directly below.
-Allow mixed wood species. Keep the recipe in data so the ingredient can change
-without changing the block or its saved ID.
+and helmets. Put three `#minecraft:wooden_slabs` in a row above three iron
+blocks. Mixed wood species are valid. The recipe yields one bench.
+See [Equipment costs](RECIPES.md) for the 38 bench outputs.
 
-## Artist handoff
+## Workbench asset contract
 
-Use a static Blockbench Java Block/Item model. Name the editable file
-`equipment_bench.bbmodel` and export `equipment_bench.json` plus
-`equipment_bench.png`. Keep the source outside the JAR. Use a single 16 × 16 × 16
-block, coordinates 0 through 16, front facing north (−Z), base center (8, 0, 8).
-Use a square atlas (64 × 64 suggested), nearest-neighbor pixels and a particle
-texture. Reference `yaranmodernarmors:block/equipment_bench` without an extension.
-The GUI has a separate texture. No rig, animation or GeckoLib export is needed.
+Pinned source: `yara_workbench.zip`, SHA-256
+`eac61f6a286fb4f819e74b41fdc3a4dd76e2d9b63b1f88ed1fb0fb17bdece8fa`.
+Keep `source/YaraWorkbench.bbmodel`, the preview and archive outside the JAR.
 
-Place the front toward the player. Rotate north/east/south/west by 0/90/180/270°
-in the blockstate. Match collision and outline boxes to the exported tabletop
-and supports. Check both hands, item display, breaking particles and all four
-rotations. A valid tool drops one bench, never the contents of an open menu.
+Import only the four files under `assets/yara/` into `assets/yaranmodernarmors/`.
+Retain the stem `yara_workbench`. Change the namespace in all four blockstate
+variants, the item parent and the block's texture and particle references to
+`yaranmodernarmors:block/yara_workbench`. Use the supplied item model instead of
+generating a duplicate. The block and item ID is `yaranmodernarmors:yara_workbench`.
+
+The static Java model has 39 elements within 0–16 on each axis, base center
+(8, 0, 8), a 128 × 128 atlas and no rig. The drawers and red plate face north
+(−Z). Place that side toward the player. North/east/south/west use 0/90/180/270°.
+Use `noOcclusion` for the open frame. Rotate the tabletop and support shapes
+with facing. The screen needs its own texture. Check particles and item display;
+a valid tool drops one bench without any viewer's inventory.
 
 ## Menu contract
 
@@ -31,9 +34,7 @@ The preview is not a removable stack. Disable the button when costs are unmet.
 
 Recipe type and serializer: `yaranmodernarmors:equipment`. Each recipe has a
 stable resource ID, a list of 1–9 ingredient predicates with counts 1–64, and
-one catalog item as output. For example, a trial recipe for `field_1_helmet`
-could use two white wool and one leather. This is a schema example, not a fixed
-cost. Use RecipeManager and matching JSON and stream codecs. Reject invalid counts,
+one catalog item as output. Use RecipeManager and matching JSON and stream codecs. Reject invalid counts,
 unknown outputs and ingredients with crafting remainders until supported.
 
 ## One craft per accepted request

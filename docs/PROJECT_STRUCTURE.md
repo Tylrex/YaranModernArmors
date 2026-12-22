@@ -68,25 +68,35 @@ from [Models](MODELS.md). Resource lookup must not depend on translated names.
 
 ```text
 src/main/resources/assets/<id>/
-├── blockstates/equipment_bench.json        Four horizontal rotations
-├── models/block/equipment_bench.json       Static Java block model
-├── textures/block/equipment_bench.png      Bench atlas
-├── textures/gui/equipment_bench.png        Screen background
+├── blockstates/yara_workbench.json        Four horizontal rotations
+├── models/block/yara_workbench.json       Static Java block model
+├── models/item/yara_workbench.json        Supplied block model parent
+├── textures/block/yara_workbench.png      Bench atlas
+├── textures/gui/yara_workbench.png        Screen background
 ├── textures/item/<item>.png                Flat inventory icons for wearables
 ├── geo/armor/<base>[_slim].geo.json        Wearable geometry
 ├── textures/armor/<base>.png               Shared between arm widths
-└── lang/{en_us,ru_ru}.json                 Items, menu, tooltips and errors
+└── lang/{en_us,ru_ru,uk_ua}.json           Items, menu, tooltips and errors
 src/generated/resources/
-├── assets/<id>/models/item/<item>.json     Icon model or bench block parent
-├── data/<id>/recipe/equipment_bench.json   Vanilla crafting table recipe
+├── assets/<id>/models/item/<item>.json     Wearable icons only
+├── data/<id>/recipe/yara_workbench.json   Vanilla crafting table recipe
 ├── data/<id>/recipe/bench/<item>.json      One equipment recipe per item
-├── data/<id>/loot_table/blocks/equipment_bench.json
+├── data/<id>/loot_table/blocks/yara_workbench.json
 ├── data/<id>/tags/entity_type/ghillie_exempt.json
 └── data/minecraft/tags/block/mineable/pickaxe.json
 ```
 
 Keep source artwork outside the runtime resources. Review generated JSON in Git;
 exclude the generator cache. Never supply the same path from two resource roots.
+
+## Localization
+
+Ship `en_us` (fallback), `ru_ru` and `uk_ua` with identical keys and placeholder
+positions. Use `block.yaranmodernarmors.yara_workbench` for the block and item:
+Yaran Armor Bench / Бронный верстак Яры / Бронярський верстак Яри.
+Use `item.yaranmodernarmors.<item>` for wearables and `gui.yaranmodernarmors.*`
+for actions, missing ingredients and errors. Send translation keys and arguments,
+never server-localized text. Check all three languages at the smallest GUI width.
 
 ## Adding a uniform
 

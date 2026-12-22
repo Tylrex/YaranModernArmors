@@ -5,7 +5,7 @@ tasks:
     cmds:
       - task --list
   check:
-    desc: Check documentation links and armor totals
+    desc: Check documentation links, armor totals and equipment recipes
     cmds:
       - python scripts/check_docs.py
       - git diff --check

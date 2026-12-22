@@ -21,7 +21,7 @@ and Python 3.12 on your path:
 task check
 ```
 
-This checks Markdown links, armor totals and whitespace in staged and unstaged
+This checks Markdown links, armor totals, [recipe coverage](docs/RECIPES.md) and whitespace in staged and unstaged
 changes. GitHub Actions runs the link and armor checks on pushes and pull requests.
 
 ## Pull requests and bug reports

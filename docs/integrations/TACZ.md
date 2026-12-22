@@ -1,8 +1,8 @@
 # TaCZ holsters
 
-The proposed holster is a visual projection of a hotbar pistol. A separate storage
-slot would require ownership and loss rules on death, swapping and removal. Keep
-the original inventory stack as the only owner of ammunition and attachments.
+The holster displays one hotbar pistol. It has no storage slot. The original
+stack retains all ammunition and attachments. Drawing uses normal hotbar selection;
+removing the armor only clears the visual.
 
 ## Selection
 

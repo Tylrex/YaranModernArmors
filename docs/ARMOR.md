@@ -1,7 +1,7 @@
 # Armor and set bonuses
 
 Armor points are listed in helmet, chestplate, leggings and boots order.
-Each piece contributes one quarter of the set's toughness. Multiply the durability
+For four-piece uniforms each piece contributes one quarter of the set's toughness. Multiply the durability
 factor by 11, 16, 15 or 13 respectively to get the durability of each piece.
 
 | Uniform | Armor | By slot | Toughness | Durability factor | Full set |
@@ -13,8 +13,17 @@ factor by 11, 16, 15 or 13 respectively to get the durability of each piece.
 | Ghillie | 7 | 1/3/2/1 | 0 | 10 | 35% shorter detection range |
 | Special Forces | 24 | 4/9/7/4 | 10 | 35 | Recovery, -5% movement speed |
 | Heavy Special Forces | 26 | 4/11/7/4 | 12 | 40 | Recovery, -10% movement speed |
-| Officer | 25 | 3/10/8/4 | 10 | 28 | Enchantability 25 |
+| Officer | 25 | 3/10 + 12 | 10 | 28 | Enchantability 25 |
 | Flamethrower | 20 | 3/8/6/3 | 8 | 32 | 75% less fire and lava damage, -7% movement speed |
+
+## Officer uniform
+
+The Officer row shows cap / harness + full-set bonus. The cap gives 3
+armor and the harness 10, each with 2.5 toughness. With both equipped and both
+lower slots empty, grant the remaining 12 armor and 5 toughness as one set
+bonus. This gives 25 armor and 10 toughness without invisible boots or leggings.
+Any leg or foot item removes the entire bonus; its own attributes still apply.
+Only the two physical items take durability damage and accept enchantments.
 
 ## Mixing pieces
 
@@ -51,4 +60,4 @@ heavy set takes 6. These examples exclude enchantments and armor penetration.
 
 See [Equipment bench](CRAFTING.md) for the vanilla recipe and the custom armor menu.
 Holster placement follows the uniform's belt or thigh rig. See the
-[TaCZ integration rules](COMPATIBILITY.md).
+[TaCZ integration rules](integrations/TACZ.md).

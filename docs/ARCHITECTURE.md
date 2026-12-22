@@ -19,7 +19,11 @@ Use `yaranmodernarmors:<set>_<piece>`. The set keys in model table order are
 `field_1`, `field_2`, `modern_1`, `modern_2`, `ghillie`, `special`, `heavy`,
 `officer` and `flame`. Piece suffixes are `helmet`, `chestplate`, `leggings` and
 `boots`. Standalone helmets use `slit_white`, `slit_black`, `visor_white` and
-`visor_black`. Reserve `equipment_bench` for the block and its item.
+`visor_black`. Reserve `yara_workbench` for the block and its item.
+
+Officer registers only `officer_helmet` and `officer_chestplate`. The empty-slot
+bonus in [Armor](ARMOR.md) uses separate transient armor and toughness modifiers.
+Remove both on any ineligible loadout, then reconcile on login and respawn.
 
 Register real pieces only. A render asset rename, player skin change or translation
 must never change a saved ID. Before shipping an ID change, test a copy of a world

@@ -1,7 +1,7 @@
 # Contributing
 
 Start with the [source tree](docs/PROJECT_STRUCTURE.md). The [build contract](docs/BUILD.md)
-lists dependency constraints and the [test matrix](docs/TESTING.md) defines what to verify.
+lists dependency constraints and the [test matrix](docs/BUILD.md#verification) defines what to verify.
 
 ## Where to make changes
 
@@ -21,8 +21,8 @@ and Python 3.12 on your path:
 task check
 ```
 
-This checks Markdown links, armor totals, [recipe coverage](docs/RECIPES.md) and whitespace in staged and unstaged
-changes. GitHub Actions runs the link and armor checks on pushes and pull requests.
+This checks local Markdown links, armor totals, [recipe coverage](docs/RECIPES.md)
+and Git whitespace. CI runs the documentation checks on pushes and pull requests.
 
 ## Pull requests and bug reports
 

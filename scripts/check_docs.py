@@ -4,7 +4,8 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-pages = [*Path(".").glob("*.md"), *Path("docs").rglob("*.md")]
+pages = [p for p in Path(".").glob("*.md") if p.name != "AGENTS.override.md"]
+pages.extend(Path("docs").rglob("*.md"))
 for page in pages:
     for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
         target = urlsplit(link)

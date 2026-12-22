@@ -11,3 +11,4 @@ runs/
 *.log
 .env
 __pycache__/
+/AGENTS.override.md

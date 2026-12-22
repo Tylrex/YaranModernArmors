@@ -40,7 +40,7 @@ unknown outputs and ingredients with crafting remainders until supported.
 ## One craft per accepted request
 
 1. Validate menu, bench position, distance (at most eight blocks), dimension and
-   current recipe. Use the [request rules](NETWORKING.md).
+   current recipe. Use the [request rules](ARCHITECTURE.md#bench-actions).
 2. Plan consumption on copies of the player's 36 main inventory slots. Reserve
    each unit once. Match constrained ingredients first and backtrack on overlap
    so a generic tag cannot consume the only exact match.

@@ -104,4 +104,4 @@ Add a catalog row with a permanent key, slots, model stem and effect family.
 Supply geometry, icons, texture, translations and recipe costs. Generate item models
 and recipes. Check all slots in isolation and on both skin types. A new color or
 stat line should require no new renderer, packet or Java subclass. A genuinely
-new effect needs its own rule and a test in [Testing](TESTING.md).
+new effect needs its own rule and a test in [Testing](BUILD.md#verification).

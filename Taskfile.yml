@@ -23,6 +23,12 @@ tasks:
     cmds:
       - '{{.GRADLE}} build {{.CLI_ARGS}}'
 
+  release:
+    desc: Build the GitHub release JAR and SHA-256 in build/release without publishing
+    cmds:
+      - task: check
+      - '{{.GRADLE}} releaseFiles {{.CLI_ARGS}}'
+
   test:
     desc: Run JUnit without starting Minecraft
     cmds:

@@ -25,6 +25,7 @@ commands. Set `JAVA_HOME` to your JDK 21 directory if the default Java is older.
 | `task check` | Documentation links, armor totals, recipe costs against game data and Git whitespace |
 | `task test` | JUnit only |
 | `task build` | Gradle build, including JUnit and the JAR in `build/libs/` |
+| `task release` | Documentation checks, Gradle build and release files in `build/release/`. Nothing is published. |
 | `task verify` | `check` followed by `build`, without starting Minecraft |
 | `task gametest` / `task gametest:tacz` | GameTest server without or with TaCZ |
 | `task client` / `task client:compat` | Development client without optional mods or with TaCZ and 3D Skin Layers |
@@ -70,7 +71,20 @@ These are individual test runs during development of 1.0.1. Each used Minecraft
 
 ### Release packaging
 
-Set `mod_version` in `gradle.properties`, update the [changelog](../CHANGELOG.md)
-and build with the wrapper. Inspect the JAR for the expanded NeoForge descriptor,
-assets, data and license notices. Test the packaged file, then attach that JAR
-and its SHA-256 checksum to the matching GitHub release.
+The [Build mod workflow](https://github.com/Tylrex/YaranModernArmors/actions/workflows/release.yml)
+builds changes to the mod on `main` and keeps the JAR and checksum as a test
+artifact for seven days. Players download the latest stable release from the
+[README](../README.md), not a development build.
+
+1. Set a new `mod_version` in `gradle.properties`, update the [changelog](../CHANGELOG.md)
+   and merge the changes into `main`.
+2. In **Actions → Build mod → Run workflow**, select `main` and enable
+   **Create a draft release**. The workflow runs the documentation checks and
+   `./gradlew releaseFiles`, verifies the checksum and attaches both files to a draft.
+3. Test the attached JAR, check the release notes and publish from **Releases**.
+   Mark test versions as pre-releases. Only stable versions should become **Latest**.
+
+For a local build, use `task release` or the wrapper's `releaseFiles` task.
+Upload both files from `build/release/` to a draft targeting the tested commit.
+Keep the asset name `yaranmodernarmors-mc1.21.1.jar` unchanged so the direct
+download link continues to work. Its contents match the versioned JAR in `build/libs/`.

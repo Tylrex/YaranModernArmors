@@ -1,7 +1,8 @@
 ![Yaran Modern Armors for Minecraft 1.21.1 on NeoForge. Modern, Flamethrower and Ghillie uniforms.](docs/yaran.png)
 
 <p align="center">
-  <a href="https://github.com/Tylrex/YaranModernArmors/releases"><b>Download</b></a> ·
+  <a href="https://github.com/Tylrex/YaranModernArmors/releases/latest/download/yaranmodernarmors-mc1.21.1.jar"><b>Download JAR</b></a> ·
+  <a href="https://github.com/Tylrex/YaranModernArmors/releases/latest">Release notes</a> ·
   <a href="docs/ARMOR.md">Armor guide</a> ·
   <a href="docs/RECIPES.md">Recipes</a> ·
   <a href="docs/COMPATIBILITY.md">Compatibility</a> ·
@@ -32,11 +33,14 @@ venture into the Nether for the ghast tears you need for Special Forces armor.
 
 1. Set up **Minecraft Java 1.21.1** with **Java 21** and
    [NeoForge](https://neoforged.net/) **21.1.150 or newer in the 21.1 series**.
-2. Download the mod JAR from [GitHub Releases](https://github.com/Tylrex/YaranModernArmors/releases)
+2. Download [Yaran Modern Armors for 1.21.1](https://github.com/Tylrex/YaranModernArmors/releases/latest/download/yaranmodernarmors-mc1.21.1.jar)
    and [GeckoLib 4.9.6 for NeoForge](https://modrinth.com/mod/geckolib/version/k7D9pAsm).
    Put both JARs in your profile's `mods` folder.
 3. For multiplayer, install the same two JARs on the server and every client.
-   When updating, stop the game and server, replace the old mod JAR and restart.
+   When updating, stop the game and server, remove the previous Yaran JAR
+   (even if its filename differs), install the new one and restart.
+
+For older versions and SHA-256 checksums, see [all releases](https://github.com/Tylrex/YaranModernArmors/releases).
 
 Models and textures are included. The mod supports English, Russian and Ukrainian.
 

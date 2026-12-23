@@ -12,7 +12,9 @@ YaranModernArmors/
 ├── scripts/check_docs.py              Documentation and equipment checks
 ├── .github/
 │   ├── ISSUE_TEMPLATE/bug.yml          Bug report form
-│   └── workflows/docs.yml             Documentation checks
+│   └── workflows/
+│       ├── docs.yml                   Documentation checks
+│       └── release.yml                Gradle build and optional draft release
 ├── src/main/templates/META-INF/neoforge.mods.toml
 ├── src/main/java/<pkg>/
 │   ├── YaranModernArmors.java         Entry point, registration and creative tabs

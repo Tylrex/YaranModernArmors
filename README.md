@@ -51,19 +51,20 @@ Under `src/main/java/io/github/tylrex/yaranmodernarmors/`:
 
 ```text
 io.github.tylrex.yaranmodernarmors
-├── YaranModernArmors.java   NeoForge entry point and event registration
-├── BenchBlock.java          Workbench placement, collision and opening
+├── YaranModernArmors.java      NeoForge entry point and event registration
+├── BenchBlock.java             Workbench placement, collision and opening
 ├── EquipmentAdvancements.java  Server advancement awards
-├── registry/                Bench menu and recipe types
-├── armor/                   Armor stats, equipment slots and set matching
-├── effects/                 Recovery, camouflage and heat protection
-├── bench/                   Menu and crafting rules
-├── config/                  Server balance settings
-├── compat/tacz/             Pistol selection and holster tracking
-├── network/                 Balance settings and holster updates
-└── client/                  Client setup and bench screen
-    ├── render/              GeckoLib models, poses and armor layers
-    └── compat/              Holstered weapon rendering
+├── registry/                   Bench menu and recipe types
+├── armor/                      Armor stats, equipment slots and set matching
+├── effects/                    Recovery, camouflage and heat protection
+├── bench/                      Menu and crafting rules
+├── config/                     Server balance settings
+├── compat/tacz/                Pistol selection and holster tracking
+├── network/                    Balance settings and holster updates
+└── client/                     Client setup and bench screen
+    ├── render/                 GeckoLib models, poses and armor layers
+    ├── mixin/                  Flat skin layer under headgear
+    └── compat/                 TaCZ holsters, hand poses and 3D Skin Layers
 ```
 
 [Full source and resource tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·

@@ -2,9 +2,11 @@ package io.github.tylrex.yaranmodernarmors.client.render;
 
 import io.github.tylrex.yaranmodernarmors.YaranModernArmors;
 import io.github.tylrex.yaranmodernarmors.armor.*;
+import io.github.tylrex.yaranmodernarmors.client.compat.SkinLayerFit;
 import io.github.tylrex.yaranmodernarmors.client.compat.TaczHandPose;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.AnimationUtils;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -15,14 +17,22 @@ import net.minecraft.world.item.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderArmEvent;
+import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 @EventBusSubscriber(modid = YaranModernArmors.ID, value = Dist.CLIENT)
 public final class UniformRenderer implements GeoRenderProvider {
+    // The 1.7.0 injector can set a mesh but cannot read the player's existing one.
+    private static final boolean CAN_FIT_SKIN_LAYERS = ModList.get().getModContainerById("skinlayers3d")
+            .map(mod -> mod.getModInfo().getVersion())
+            .filter(v -> v.getMajorVersion() == 1 && (v.getMinorVersion() > 7
+                    || v.getMinorVersion() == 7 && v.getIncrementalVersion() >= 1))
+            .isPresent();
     private final GeoArmorRenderer<UniformItem> classic;
     private final GeoArmorRenderer<UniformItem> slim;
 
@@ -46,7 +56,7 @@ public final class UniformRenderer implements GeoRenderProvider {
     // PlayerRenderer poses an empty hand at age zero. Keep that pose separate from
     // the shared player model, which may still be posed for a third-person view.
     private static final class Arms {
-        static final boolean HAS_TACZ = net.neoforged.fml.ModList.get().isLoaded("tacz");
+        static final boolean HAS_TACZ = ModList.get().isLoaded("tacz");
         static final HumanoidModel<?> RIGHT = pose(true, true);
         static final HumanoidModel<?> LEFT = pose(false, true);
         static final HumanoidModel<?> GUN_RIGHT = pose(true, false);
@@ -64,6 +74,23 @@ public final class UniformRenderer implements GeoRenderProvider {
         }
     }
 
+    public static void fitFlatHat(ModelPart hat) {
+        if (!hat.visible || CAN_FIT_SKIN_LAYERS && SkinLayerFit.hasMesh(hat)) return;
+
+        // A vanilla hat spans 9 pixels across and 8.5 above the neck pivot.
+        // Leave a thin gap over the 8-pixel head without shrinking the head itself.
+        hat.xScale *= 8.16f / 9;
+        hat.zScale *= 8.16f / 9;
+        hat.yScale *= 8.08f / 8.5f;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void fitSkinLayers(RenderPlayerEvent.Pre event) {
+        if (CAN_FIT_SKIN_LAYERS && event.getEntity() instanceof AbstractClientPlayer player && !player.isSpectator()) {
+            SkinLayerFit.apply(player, event.getRenderer().getModel());
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void renderSleeve(RenderArmEvent event) {
         var player = event.getPlayer();
@@ -78,7 +105,7 @@ public final class UniformRenderer implements GeoRenderProvider {
         var renderer = provider.rendererFor(player);
         boolean right = event.getArm() == HumanoidArm.RIGHT;
         var arm = right ? Arms.RIGHT : Arms.LEFT;
-        if (Arms.HAS_TACZ && TaczHandPose.usesStraightArms(player)) {
+        if (Arms.HAS_TACZ && TaczHandPose.usesStraightArms()) {
             arm = right ? Arms.GUN_RIGHT : Arms.GUN_LEFT;
         }
         var buffers = event.getMultiBufferSource();

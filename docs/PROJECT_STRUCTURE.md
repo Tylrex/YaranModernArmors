@@ -27,7 +27,8 @@ YaranModernArmors/
 │   └── client/
 │       ├── BenchScreen.java           Menu controls and client registration
 │       ├── render/UniformRenderer.java
-│       └── compat/                    HolsterLayer and TaczHandPose
+│       ├── mixin/PlayerModelMixin.java Flat hat fit after player animation
+│       └── compat/                    HolsterLayer, TaczHandPose and SkinLayerFit
 ├── src/test/java/<pkg>/armor/LoadoutTest.java
 └── src/gametest/
     ├── java/<pkg>/BenchTests.java
@@ -39,6 +40,7 @@ YaranModernArmors/
 
 ```text
 src/main/resources/
+├── yaranmodernarmors.mixins.json
 ├── assets/<id>/
 │   ├── animations/static.animation.json
 │   ├── blockstates/yara_workbench.json

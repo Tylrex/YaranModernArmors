@@ -8,6 +8,8 @@ displayName="Yaran Modern Armors"
 authors="Tylrex"
 credits="Original idea by Y0m1"
 description="Military uniforms and armor inspired by Yara."
+[[mixins]]
+config="yaranmodernarmors.mixins.json"
 [[dependencies.yaranmodernarmors]]
 modId="minecraft"
 type="required"

@@ -72,10 +72,11 @@ packs can use different model sizes or pivots, so their fit may vary.
 
 ## 3D Skin Layers
 
-In beta.8, all seven uniforms with gloves covered the test skin's outer cuff
-on Classic and Slim with 3D Skin Layers 1.12.0. The Flamethrower trousers
-also kept both reflective stripes visible. Modern II and Officer leave the
-hands bare. Skin between thigh straps is visible by design.
+Keep **Compatibility Mode** enabled in 3D Skin Layers (the default). In
+third person the outer layer fits closer to the head under a helmet or
+beret, to the torso and arms under a chestplate, and to the legs under
+trousers or boots. Hair below berets and skin between straps stay visible.
+The Officer belt leaves sleeves alone. Modern II and Officer leave hands bare.
 
 If a cuff still shows through a glove, compare the same pose with that
 sleeve turned off in **Options → Skin Customization**. Include both views,
@@ -85,19 +86,22 @@ settings alone.
 First-person armor follows the arm rendered by Minecraft. An item that
 renders without a player arm will not show a floating glove.
 
-Treat `skinlayers3d` as an optional client mod. The dedicated server must not
-load its classes or require it on either player. Start with geometry clearance
-and the shared [rendering rules](MODELS.md#armor-rendering).
+### How the fit works
 
-A beret must leave exposed hair visible. A closed helmet must cover the outer
-hat layer without clipping. A bare arm must keep its sleeve even when the other
-arm has armor. Never toggle the user's global skin settings or hide the entire
-player model to solve a single intersection.
+On Minecraft 1.21.1, [3D Skin Layers](https://github.com/tr7zw/3d-skin-layers/blob/4a0cdb83850738aecd134d1b3cdd34e8a059ae13/src/main/java/dev/tr7zw/skinlayers/mixin/PlayerRendererMixin.java)
+resets the meshes on the player model before each render. In
+`RenderPlayerEvent.Pre`, `SkinLayerFit` keeps the visible meshes and changes
+their [offsets](https://github.com/tr7zw/3d-skin-layers/blob/4a0cdb83850738aecd134d1b3cdd34e8a059ae13/src/main/java/dev/tr7zw/skinlayers/api/OffsetProvider.java)
+for the equipped pieces. Armor geometry and holster positions stay the same.
 
-The inspected [SkinLayersAPI](https://github.com/tr7zw/3d-Skin-Layers/blob/e5f37c82427156832369986dcd7c8ab7abd58485/src/main/java/dev/tr7zw/skinlayers/api/SkinLayersAPI.java)
-exposes mesh and builder hooks. It does not establish that a per-piece visibility
-switch exists in the 1.21.1 artifact. Do not replace a global transformer or add
-a mixin without a reproduced issue and a version-specific review.
+The mesh adjustment requires 3D Skin Layers 1.7.1 or later in the 1.x series.
+It does not cover the separate renderer used with Compatibility Mode off.
+See [tested versions](BUILD.md#verification).
+
+When Minecraft draws a flat hat, including without 3D Skin Layers,
+`PlayerModelMixin` adjusts only the hat after Minecraft copies the head
+pose in `setupAnim`. It skips hidden hats and active 3D meshes. The next
+pose restores the original scale when the headgear comes off.
 
 Use two viewers, one with the mod and one without. Compare both arm widths,
 hat, jacket, sleeves and trousers at near and far distances. Swap helmets and

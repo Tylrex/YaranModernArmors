@@ -43,6 +43,7 @@ neoForge {
 dependencies {
     implementation 'maven.modrinth:geckolib:k7D9pAsm'
     compileOnly "maven.modrinth:timeless-and-classics-zero:$tacz_version"
+    compileOnly "maven.modrinth:3dskinlayers:$layers_version"
     if (project.hasProperty('withTacz')) runtimeOnly "maven.modrinth:timeless-and-classics-zero:$tacz_version"
     if (project.hasProperty('withLayers')) runtimeOnly "maven.modrinth:3dskinlayers:$layers_version"
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'

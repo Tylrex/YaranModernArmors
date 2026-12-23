@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0-beta.11
+
+Switching to first person while wearing gloves no longer crashes the game
+with the TaCZ 1.1.8-hotfix-r7 NeoForge port. You can keep that version installed.
+
+Helmets and berets now cover the hat on your skin without hiding hair
+below the brim. This works with the standard Minecraft skin and with
+3D Skin Layers in its default compatibility mode. The 3D layer also
+sits closer to the body under vests, gloves, trousers and boots.
+
+Stop the game and server, replace the JAR on both sides and restart.
+Existing items and settings carry over. No separate resource pack is needed.
+
 ## 0.2.0-beta.10
 
 The Flamethrower chestplate's right pouch now sits at the back of the belt.

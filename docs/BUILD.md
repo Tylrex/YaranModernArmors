@@ -32,8 +32,9 @@ Use JDK 21, Mojang mappings and the [NeoForge 1.21.1 ModDevGradle MDK](https://g
 The project uses Gradle 9.2.1, ModDevGradle 2.0.148 and NeoForge
 21.1.150. Pin the wrapper checksum. Centralize mod and dependency versions in
 `gradle.properties`. Expand metadata from `src/main/templates`. One distributable
-JAR contains both sides. Keep GeckoLib external and required, TaCZ optional and
-compile-only where imported, and Skin Layers in the client test profile only.
+JAR contains both sides. Keep GeckoLib external and required. Compile against
+TaCZ and 3D Skin Layers without bundling them. Only client profiles should
+load 3D Skin Layers at runtime.
 
 ## Version boundaries
 
@@ -66,6 +67,25 @@ known issues and migration notes to the release. Test upgrades on a copied world
 restore the previous mod set and backup together if saved data changed.
 
 ## Verification
+
+### Results for 0.2.0-beta.11
+
+Both JUnit tests passed on NeoForge 21.1.150. The packaged JAR passed five
+project GameTests and four local checks on 21.1.268 with TaCZ 1.2.0-hotfix2
+and no client mods. SHA-256:
+`a677b50849a511c775452c47818a129f49767eed56cca7b6dc9d489ff1fa2504`.
+
+On NeoForge 21.1.250 and GeckoLib 4.9.6, we compared all nine uniforms
+on Slim and Classic skins with the outer layer off, flat and in 3D. The
+hat stayed under helmets and berets. Exposed hair and bare hands stayed
+visible. The flat profiles used neither optional mod.
+
+Switching to first person with an empty hand crashed beta.10 with the
+TaCZ 1.1.8-hotfix-r7 port. In beta.11 both arm widths rendered an empty
+hand, Glock 17 and AK-47 with that port, 3D Skin Layers 1.11.3 and Sodium
+0.8.13. Slim also passed with TaCZ 1.2.0-hotfix2 and 3D Skin Layers 1.12.0.
+These were singleplayer checks with default skin layer settings, not a
+full modpack or multiplayer test.
 
 ### Results for 0.2.0-beta.10
 
@@ -296,6 +316,14 @@ Run `./gradlew runGameTestServer -PwithTacz -Pneo_version=21.1.233` to exercise
 Glock 17 selection with an AK-47 also on the hotbar. For the client use
 `./gradlew runClient -PwithTacz -PwithLayers -Pneo_version=21.1.233`. Omit both
 optional flags for the base profile. Do not install Skin Layers on a server.
+
+For the first-person regression, use the packaged JAR in a separate NeoForge
+21.1.250 profile with the [TaCZ 1.1.8-hotfix-r7 port](https://modrinth.com/mod/tacz-1.21.1/version/62q6mB5Q),
+[3D Skin Layers 1.11.3](https://modrinth.com/mod/3dskinlayers/version/5s6lxsQW)
+and Sodium 0.8.13. Equip Field I, switch from third person to first person
+with an empty hand, then draw a Glock 17 and an AK-47. Compare the same skin
+with a beret, the Flamethrower helmet and no headgear. Repeat the headgear
+check without optional mods.
 
 Select tests by the behavior at risk. Use JUnit for pure rules, GameTest for
 world interactions and a real Minecraft client for visuals and multiplayer.

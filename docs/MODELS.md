@@ -72,7 +72,9 @@ third-person animation from carrying over. The Officer belt has no sleeves.
 
 TaCZ resets both arm rotations when it renders a gun. In that pass the
 sleeves use straight arms too. For an empty hand they retain Minecraft's
-idle tilt. Check both views after switching hotbar slots.
+idle tilt. Use the stack TaCZ is drawing, which can lag behind the selected
+slot. The arm event already identifies the first-person pass. The TaCZ
+1.1.8 port has no `AnimationRenderContext` class.
 
 ### Asset acceptance
 

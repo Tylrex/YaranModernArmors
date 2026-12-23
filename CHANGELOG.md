@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2
+
+The Equipment Bench and all 38 pieces of gear now share a **Yaran Modern Armors**
+tab in Creative mode. Look for the Flamethrower helmet. The items have moved
+out of Combat and Functional Blocks. You can still find them in Creative search
+and look up recipes in JEI.
+
+**Updating:** Replace the previous JAR on the client and server, then restart
+both. Your gear, recipes and settings carry over. No new dependencies are required.
+
 ## 1.0.1
 
 Craft nine uniforms and four standalone helmets at the Equipment Bench.

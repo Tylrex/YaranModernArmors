@@ -44,6 +44,10 @@ For older versions and SHA-256 checksums, see [all releases](https://github.com/
 
 Models and textures are included. The mod supports English, Russian and Ukrainian.
 
+In **Creative mode** (1.0.2 and later), look for the Flamethrower helmet on the
+**Yaran Modern Armors** tab. The Equipment Bench comes first, followed by
+uniforms from lightest to heaviest and the four standalone helmets.
+
 ## Craft your first uniform
 
 At a crafting table, place **three wooden slabs** in a row directly above

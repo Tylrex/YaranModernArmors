@@ -17,7 +17,7 @@ YaranModernArmors/
 │       └── release.yml                Gradle build and optional draft release
 ├── src/main/templates/META-INF/neoforge.mods.toml
 ├── src/main/java/<pkg>/
-│   ├── YaranModernArmors.java         Entry point, registration and creative tabs
+│   ├── YaranModernArmors.java         Entry point, registration and Creative tab
 │   ├── BenchBlock.java                Shapes, placement and viewer lifetime
 │   ├── EquipmentAdvancements.java     Server awards
 │   ├── registry/ModBench.java         Menu, recipe type and serializer

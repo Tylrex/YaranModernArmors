@@ -61,4 +61,7 @@ processResources {
     inputs.properties metadata
     from('src/main/templates') { expand metadata }
 }
-jar { archiveVersion = mod_version + '+mc1.21.1' }
+jar {
+    archiveVersion = mod_version + '+mc1.21.1'
+    from('LICENSE', 'THIRD_PARTY_NOTICES.md')
+}

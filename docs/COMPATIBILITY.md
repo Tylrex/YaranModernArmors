@@ -1,40 +1,27 @@
 # Compatibility
 
-Target platform: Minecraft Java 1.21.1, Java 21, NeoForge 21.1.x and GeckoLib 4.
-The distribution target is one JAR across compatible NeoForge builds. The exact
-range depends on the NeoForge APIs and GeckoLib version used by each release.
-
-See [TaCZ](#tacz-holsters), [3D Skin Layers](#3d-skin-layers),
-[Fresh Animations](#fresh-animations-player-extension), [JEI](#just-enough-items)
-and the [tested versions](BUILD.md#verification).
-
 ## Installation requirements
 
-Use one Yaran Modern Armors JAR for both sides. The mod registers items, a
-block and a menu, so multiplayer requires a modded client and server.
+Use **Minecraft Java 1.21.1**, **Java 21**, **NeoForge 21.1.150 or newer in
+the 21.1 series** and [GeckoLib 4.9.6](https://modrinth.com/mod/geckolib/version/k7D9pAsm).
+Install Yaran Modern Armors and GeckoLib together in `mods`. For a dedicated
+server, use the same versions on the server and every client. No separate
+resource pack is required.
 
-| Mode | Required installation |
-|---|---|
-| Singleplayer | Install the mod and GeckoLib in the NeoForge client profile. Its integrated server uses the same installation. |
-| Dedicated multiplayer | Install the same mod build and matching GeckoLib version in the server's mods folder and on every joining NeoForge client. |
+## Optional mods
 
-The dedicated server handles recipes, inventory, attributes and effects without
-loading screens or renderers. Clients handle models and the bench screen.
-Keep 3D Skin Layers on clients only. For the optional TaCZ profile, install
-compatible TaCZ builds on both sides.
+| Feature | Install on | Versions checked |
+|---|---|---|
+| [Just Enough Items](#just-enough-items) | Client | 19.27.0.340, 19.76.1.484 |
+| [TaCZ pistol holsters](#tacz-holsters) | Client and server | 1.2.0-hotfix2, 1.1.8-hotfix-r7 |
+| [3D Skin Layers](#3d-skin-layers) | Client | 1.11.3, 1.12.0 |
+| [Fresh Animations: Player Extension](#fresh-animations-player-extension) | Client | 1.1.0 |
+| [First-person Model](https://modrinth.com/mod/first-person-model) and [Not Enough Animations](https://modrinth.com/mod/not-enough-animations) | Client | 2.8.0 and 1.12.8 |
+| [Better Combat](https://modrinth.com/mod/better-combat) | Client and server | 2.4.0 with Player Animator 2.0.4 and Cloth Config 15.0.166 |
+| [Sodium](https://modrinth.com/mod/sodium) | Client | 0.8.13 |
 
-## Integration requirements
-
-| Profile | Expected behavior |
-|---|---|
-| Base game with NeoForge and GeckoLib | Armor works without optional mods, including after reconnecting to a dedicated server. |
-| 3D Skin Layers | Gloves cover the cuffs. Exposed skin stays visible between straps and on bare hands. |
-| TaCZ | Pistols sit in the belt or thigh holster. Drawing, switching and removing gear must never duplicate or lose a pistol. |
-| TaCZ and 3D Skin Layers | A second player sees the correct sleeves and holster while the wearer crouches, aims and reloads. |
-| Fresh Animations: Player Extension | Gloves follow the animated hand in first person, including when crouching or looking up and down. |
-| First-person Model and Not Enough Animations | Looking down shows the worn vest without an extra arm. Gloves follow the hand when drinking. |
-| Better Combat | Shoulder pads follow sword swings and gloves follow the hand during a thrust. |
-| JEI | The Equipment Bench category shows the active recipes and material counts. |
+Some optional mods require a newer NeoForge build than the base mod.
+See [which combinations were tested together](BUILD.md#client-and-multiplayer-checks).
 
 ## Just Enough Items
 
@@ -65,46 +52,19 @@ report the item, main hand and active packs.
 
 ## TaCZ holsters
 
-The holster displays one hotbar pistol. It has no storage slot. The original
-stack retains all ammunition and attachments. Drawing uses normal hotbar selection;
-removing the armor only clears the visual.
+With [TaCZ](https://modrinth.com/mod/timeless-and-classics-zero) installed,
+wear Field I, Field II, Modern I or Modern II leggings for a thigh holster,
+or the Officer Harness for a belt holster. Put a pistol in your hotbar
+and select a different item. If both holsters are available, the thigh wins.
 
-### Selection
-
-Load the adapter only when mod ID `tacz` is present. For an equipped piece with
-an approved anchor, inspect the nine hotbar slots in index order. Exclude the
-selected slot. If a pistol is drawn in either hand, clear the display. Otherwise
-use the first eligible pistol. Prefer the thigh over the belt when both are
-available. Never insert, consume, serialize or move the actual weapon.
-
-Resolve the stack through `IGun.getIGunOrNull`, then `getGunId(stack)` and
-`TimelessAPI.getCommonGunIndex(id)`. Require a present index whose `getType()`
-is `pistol`. An unknown type, rifle or unloaded pack yields no candidate. The
-standard Glock 17 definition provides a positive fixture. Do not infer type
-from the translated item name or treat every gun stack as a pistol.
-
-Recompute on equipment and held-item changes. For unselected hotbar changes,
-use a bounded fallback check every five ticks only for eligible wearers. Compare
-against the previous [display snapshot](ARCHITECTURE.md#holster-visuals) before broadcasting.
-
-### Rendering boundary
-
-The thigh holster follows the right leg and the Officer belt follows the torso.
-The client draws the base gun in TaCZ's fixed item view, muzzle down. It does
-not mirror custom attachments. The Glock 17 and both Desert Eagle variants
-fit the Modern II and Officer holsters in the default TaCZ pack. Custom
-packs can use different model sizes or pivots, so their fit may vary.
-
-### Source references
-
-- [IGun](https://github.com/MCModderAnchor/TACZ/blob/3d994ee93683a0e6f6234bb07b49bd1fb26e26a2/src/main/java/com/tacz/guns/api/item/IGun.java)
-- [TimelessAPI](https://github.com/MCModderAnchor/TACZ/blob/3d994ee93683a0e6f6234bb07b49bd1fb26e26a2/src/main/java/com/tacz/guns/api/TimelessAPI.java)
-- [CommonGunIndex](https://github.com/MCModderAnchor/TACZ/blob/3d994ee93683a0e6f6234bb07b49bd1fb26e26a2/src/main/java/com/tacz/guns/resource/index/CommonGunIndex.java)
-- [Glock 17 definition](https://github.com/MCModderAnchor/TACZ/blob/3d994ee93683a0e6f6234bb07b49bd1fb26e26a2/src/main/resources/assets/tacz/custom/tacz_default_gun/data/tacz/index/guns/glock_17.json)
+The first eligible pistol from the left appears in the holster. Drawing a
+pistol in either hand hides it. The holster has no storage slot: ammo and
+attachments stay with the gun, even though the display shows only the base
+model. Custom gun packs may use different sizes and offsets.
 
 ## 3D Skin Layers
 
-Keep **Compatibility Mode** enabled in 3D Skin Layers (the default). In
+Keep **Compatibility Mode** enabled in [3D Skin Layers](https://modrinth.com/mod/3dskinlayers) (the default). In
 third person the outer layer fits closer to the head under a helmet or
 beret, to the torso and arms under a chestplate, and to the legs under
 trousers or boots. Hair below berets and skin between straps stay visible.
@@ -115,24 +75,14 @@ sleeve turned off in **Options → Skin Customization**. Include both views,
 the uniform and the arm width in a bug report. The mod leaves your skin
 settings alone.
 
-### How the fit works
-
-On Minecraft 1.21.1, [3D Skin Layers](https://github.com/tr7zw/3d-skin-layers/blob/4a0cdb83850738aecd134d1b3cdd34e8a059ae13/src/main/java/dev/tr7zw/skinlayers/mixin/PlayerRendererMixin.java)
-resets the meshes on the player model before each render. In
-`RenderPlayerEvent.Pre`, `SkinLayerFit` keeps the visible meshes and changes
-their [offsets](https://github.com/tr7zw/3d-skin-layers/blob/4a0cdb83850738aecd134d1b3cdd34e8a059ae13/src/main/java/dev/tr7zw/skinlayers/api/OffsetProvider.java)
-for the equipped pieces. Armor geometry and holster positions stay the same.
-
 The mesh adjustment requires 3D Skin Layers 1.7.1 or later in the 1.x series.
-It does not cover the separate renderer used with Compatibility Mode off.
-See [tested versions](BUILD.md#verification).
+It does not apply to the separate renderer used with Compatibility Mode off.
+Without the mod, standard Minecraft hat layers still fit under the headgear.
 
-When Minecraft draws a flat hat, including without 3D Skin Layers,
-`PlayerModelMixin` adjusts only the hat after Minecraft copies the head
-pose in `setupAnim`. It skips hidden hats and active 3D meshes. The next
-pose restores the original scale when the headgear comes off.
+## Reporting a rendering issue
 
-Use two viewers, one with the mod and one without. Compare both arm widths,
-hat, jacket, sleeves and trousers at near and far distances. Swap helmets and
-remove the chestplate while crouching. Check first person separately: a worn
-armor renderer alone does not guarantee first-person sleeves.
+A high step can expose a strip of skin above the Special Forces thigh pad.
+For other gaps or clipping, [report the issue](https://github.com/Tylrex/YaranModernArmors/issues/new/choose)
+with a screenshot, the armor piece, Classic or Slim skin, main hand, camera
+view and active packs. If possible, include the same pose without the optional
+mod and say whether another player sees the problem.

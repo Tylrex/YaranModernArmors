@@ -3,7 +3,7 @@
 Each row consumes the listed vanilla items at the [equipment bench](CRAFTING.md)
 and produces one unenchanted, undamaged item. Input IDs use `minecraft:` and
 outputs use `yaranmodernarmors:`. Recipe IDs follow `yaranmodernarmors:bench/<output>`.
-These are balance defaults for playtesting. Data packs can replace individual recipes.
+These are the default costs. Servers can [replace recipes](CRAFTING.md#custom-recipes) with a data pack.
 
 Field gear uses overworld materials. Recovery requires Nether ingredients; the heavy
 chestplate adds a netherite ingot for its extra protection. Heavy accessories cost
@@ -50,7 +50,3 @@ The two Officer pieces together cost 15 diamonds and two netherite ingots.
 | `visor_white` | 5 iron_ingot, 1 white_wool, 2 glass, 1 diamond |
 | `slit_black` | 5 iron_ingot, 1 black_wool |
 | `visor_black` | 5 iron_ingot, 1 black_wool, 2 glass, 1 diamond |
-
-Use the same recipe data for menu costs and server validation. Do not consume
-previous armor as an ingredient: damaged items, enchantments and attached data
-must not disappear during crafting.

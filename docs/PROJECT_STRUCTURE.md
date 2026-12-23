@@ -10,7 +10,9 @@ YaranModernArmors/
 ├── gradlew, gradlew.bat, gradle/wrapper/
 ├── Taskfile.yml                       Local checks, builds and development runs
 ├── scripts/check_docs.py              Documentation and equipment checks
-├── .github/workflows/docs.yml
+├── .github/
+│   ├── ISSUE_TEMPLATE/bug.yml          Bug report form
+│   └── workflows/docs.yml             Documentation checks
 ├── src/main/templates/META-INF/neoforge.mods.toml
 ├── src/main/java/<pkg>/
 │   ├── YaranModernArmors.java         Entry point, registration and creative tabs

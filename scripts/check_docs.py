@@ -1,5 +1,6 @@
-"""Check relative documentation links and armor totals from the repository root."""
+"""Check documentation links, armor totals and the default bench recipes."""
 
+import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -35,17 +36,30 @@ sets = ("field_1", "field_2", "modern_1", "modern_2", "ghillie", "special", "hea
 expected = {f"{key}_{part}" for key in sets for part in ("helmet", "chestplate", "leggings", "boots")}
 expected.update({"officer_helmet", "officer_chestplate", "slit_white", "slit_black", "visor_white", "visor_black"})
 recipes = Path("docs/RECIPES.md").read_text(encoding="utf-8")
+bench = Path("src/main/resources/data/yaranmodernarmors/recipe/bench")
+if {p.stem for p in bench.glob("*.json")} != expected:
+    raise SystemExit("Bench recipe files do not match the equipment catalog")
 outputs = []
 for line in recipes.splitlines():
     if not line.startswith("| `"):
         continue
     _, output, ingredients, _ = line.split("|")
-    outputs.append(output.strip(" `"))
+    item = output.strip(" `")
+    outputs.append(item)
     costs = ingredients.strip().split(", ")
     if not 1 <= len(costs) <= 9 or not all(
         re.fullmatch(r"([1-9]|[1-5][0-9]|6[0-4]) [a-z0-9_]+", cost) for cost in costs
     ):
         raise SystemExit(f"Invalid ingredient counts or format: {line}")
+    if item not in expected:
+        raise SystemExit(f"Unknown recipe: {item}")
+    recipe = json.loads((bench / f"{item}.json").read_text(encoding="utf-8"))
+    if recipe["output"] != f"yaranmodernarmors:{item}":
+        raise SystemExit(f"Wrong recipe output for {item}")
+    actual = sorted((cost["count"], cost["ingredient"]["item"]) for cost in recipe["costs"])
+    listed = sorted((int(n), f"minecraft:{name}") for n, name in (cost.split() for cost in costs))
+    if actual != listed:
+        raise SystemExit(f"{item}: listed costs {listed} differ from recipe {actual}")
 if sorted(outputs) != sorted(expected):
     raise SystemExit(f"Check duplicate or mismatched recipes: {expected.symmetric_difference(outputs)}")
 

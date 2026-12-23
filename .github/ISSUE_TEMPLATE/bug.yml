@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a crash, crafting problem or visual issue.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the equipment, item in hand and any relevant action.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did it happen?
+      options:
+        - Singleplayer
+        - Multiplayer client
+        - Dedicated server
+        - Multiple environments
+        - During game startup
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: List Minecraft, NeoForge, GeckoLib, Yaran Modern Armors and relevant mods or resource packs.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or log excerpts
+      description: |
+        For rendering issues, include your skin type (Classic or Slim), perspective and main hand.
+        For crashes, include the relevant part of latest.log or the crash report.
+        Remove private information, server addresses and access tokens before posting.

@@ -1,9 +1,37 @@
-# Equipment bench
+# Equipment Bench
 
-Craft the bench at a vanilla crafting table. The separate bench makes uniforms
-and helmets. Put three `#minecraft:wooden_slabs` in a row above three iron
-blocks. Mixed wood species are valid. The recipe yields one bench.
-See [Equipment costs](RECIPES.md) for the 38 bench outputs.
+Use a regular crafting table. Fill two adjacent rows as shown and leave the
+third row empty. You can mix wood types. The recipe makes one bench.
+
+| Left | Middle | Right |
+|---|---|---|
+| Wooden slab | Wooden slab | Wooden slab |
+| Iron block | Iron block | Iron block |
+
+Place the bench and right-click it to unlock **Armor of Yara**. For a first
+piece, bring two white wool and one leather to make the Field I beret.
+
+1. Select a piece from the list on the left. The 3×3 grid previews the recipe.
+   Leave the materials in your inventory or hotbar.
+2. Hover over a red cell to see how many more items you need.
+3. Put down anything held on your cursor, make room for the result and click
+   **Craft**. Each click makes one piece.
+
+The bench stores nothing. Two players can use it at once, each with their own
+materials. If a server reloads its recipes, reopen the bench to see the changes.
+
+[All 38 recipes](RECIPES.md) · [Set bonuses and repairs](ARMOR.md) ·
+[Look up recipes in JEI](COMPATIBILITY.md#just-enough-items)
+
+## Custom recipes
+
+Data packs can replace a recipe at
+`data/yaranmodernarmors/recipe/bench/<item>.json`. Start with the
+[Field I beret](../src/main/resources/data/yaranmodernarmors/recipe/bench/field_1_helmet.json).
+Use type `yaranmodernarmors:equipment`, one catalog output and one to nine
+ingredients, each with a count of 1–64. Avoid ingredients that leave containers
+behind, such as milk buckets. The [server](ARCHITECTURE.md#bench-actions)
+checks the current recipe and available space before taking materials.
 
 ## Workbench asset contract
 
@@ -14,36 +42,4 @@ the same path under `textures/block/`.
 
 The static Java model has 39 elements within 0–16 on each axis, base center
 (8, 0, 8), a 128 × 128 atlas and no rig. The drawers and red plate face north
-(−Z). Place that side toward the player. North/east/south/west use 0/90/180/270°.
-Use `noOcclusion` for the open frame. Rotate the tabletop and support shapes
-with facing. The screen needs its own texture. Check particles and item display;
-a valid tool drops one bench without any viewer's inventory.
-
-## Menu contract
-
-One transient BenchMenu per viewer. No block entity, shared input slots or
-persistent storage. Right-click on the server opens the menu with its block
-position. The client displays a scrollable recipe book beside a 3×3 ingredient
-preview, output and Craft button. Red cells indicate missing materials. Hover for
-owned/required counts. Only the inventory and hotbar below are interactive slots.
-Shift-click moves items between those two sections. The ingredient layout is a
-guide: crafting consumes the listed counts directly from the player's inventory.
-The preview is not a removable stack. Disable the button when costs are unmet.
-
-Recipe type and serializer: `yaranmodernarmors:equipment`. Each recipe has a
-stable resource ID, a list of 1–9 ingredient predicates with counts 1–64, and
-one catalog item as output. Use RecipeManager and matching JSON and stream codecs. Reject invalid counts,
-unknown outputs and ingredients with crafting remainders until supported.
-
-## One craft per accepted request
-
-1. Validate menu, bench position, distance (at most eight blocks), dimension and
-   current recipe. Use the [request rules](ARCHITECTURE.md#bench-actions).
-2. Plan consumption on copies of the player's 36 main inventory slots. Reserve
-   each unit once. Match constrained ingredients first and backtrack on overlap
-   so a generic tag cannot consume the only exact match.
-3. Simulate insertion after consumption. If no space remains, change nothing.
-   Recheck live stacks before committing on the server thread, then apply the
-   final slot changes once and broadcast the menu state.
-4. Closing the menu, moving away or replacing the block invalidates the session.
-   A data reload invalidates open menus. Two users never share a reservation.
+in the model. The block rotates in 90° increments to face the player.

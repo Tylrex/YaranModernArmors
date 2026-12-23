@@ -12,7 +12,7 @@ tasks:
       - task --list
 
   check:
-    desc: Check documentation, armor totals, recipes and Git whitespace
+    desc: Check documentation links, armor totals, recipe costs against game data and Git whitespace
     cmds:
       - '{{.PYTHON}} scripts/check_docs.py'
       - git diff --check

@@ -1,50 +1,55 @@
 ![Yaran Modern Armors for Minecraft 1.21.1 on NeoForge. Modern, Flamethrower and Ghillie uniforms.](docs/yaran.png)
 
 <p align="center">
+  <a href="https://github.com/Tylrex/YaranModernArmors/releases"><b>Download</b></a> ·
   <a href="docs/ARMOR.md">Armor guide</a> ·
-  <a href="docs/COMPATIBILITY.md">Mod compatibility</a> ·
+  <a href="docs/RECIPES.md">Recipes</a> ·
+  <a href="docs/COMPATIBILITY.md">Compatibility</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-**Yaran Modern Armors** is a collection of military uniforms for Minecraft Java
-inspired by Yara's armed forces in *Far Cry 6*.
-The collection spans nine sets, from a white beret and a simple field harness
-to the sealed suit of a Yaran flamethrower trooper. Four extra helmets come
-in black or white, with a narrow eye slit or a full visor.
+**Yaran Modern Armors** brings nine military uniforms and four standalone helmets
+to Minecraft Java Edition, inspired by the armed forces of Yara in *Far Cry 6*.
+Craft a white beret and field harness with supplies from the Overworld, then
+venture into the Nether for the ghast tears you need for Special Forces armor.
+
+## Choose your uniform
+
+- **Ghillie** lets you get closer to hostile mobs before they notice you.
+  A mob that normally spots you from 16 blocks away now needs to be within 10.4 blocks.
+  Camouflage won't shake a mob that's already chasing you.
+- **Modern I** gives you 5% extra speed with the red beret set.
+  **Modern II** gives you more armor and 3% extra speed with the black helmet set.
+- **Special Forces** restores half a heart after eight seconds without damage.
+  Swap in Heavy Special Forces pieces for extra protection without losing recovery.
+- **Flamethrower** cuts fire and lava damage by 75%. You still catch fire.
+- **Officer** is the only uniform you can enchant. Wear just the cap and harness
+  and leave your leggings and boots slots empty for the full bonus.
+
+[Compare all nine uniforms and four helmets](docs/ARMOR.md)
 
 ## Installation
 
-[Build the beta JAR](docs/BUILD.md) or use the copy provided by your server.
-Install it alongside [GeckoLib 4.9.6](https://modrinth.com/mod/geckolib/version/k7D9pAsm)
-on the client and dedicated server. Use Minecraft 1.21.1, Java 21 and NeoForge
-21.1.150 or later in the 21.1 series. See [Build and verification](docs/BUILD.md)
-for Gradle commands and tested combinations.
+1. Set up **Minecraft Java 1.21.1** with **Java 21** and
+   [NeoForge](https://neoforged.net/) **21.1.150 or newer in the 21.1 series**.
+2. Download the mod JAR from [GitHub Releases](https://github.com/Tylrex/YaranModernArmors/releases)
+   and [GeckoLib 4.9.6 for NeoForge](https://modrinth.com/mod/geckolib/version/k7D9pAsm).
+   Put both JARs in your profile's `mods` folder.
+3. For multiplayer, install the same two JARs on the server and every client.
+   When updating, stop the game and server, replace the old mod JAR and restart.
 
-At a crafting table, place three wooden slabs above three iron blocks. Open the
-equipment bench, choose a piece and select **Craft**. Materials come from your
-inventory. Red cells mark missing ingredients. Hover over an ingredient to compare
-your stock with the recipe. [View all 38 recipes](docs/RECIPES.md) or browse
-them in [Just Enough Items](docs/COMPATIBILITY.md#just-enough-items).
+Models and textures are included. The mod supports English, Russian and Ukrainian.
 
-Open a bench to unlock the **Armor of Yara** advancement tab. Earn eight
-advancements by crafting gear, wearing uniforms, recovering health and surviving
-a fire hit. With [TaCZ](docs/COMPATIBILITY.md#tacz-holsters), keep a pistol on
-your hotbar to display it on Field or Modern leggings or on the Officer belt.
+## Craft your first uniform
 
-## Choosing your gear
+At a crafting table, place **three wooden slabs** in a row directly above
+**three iron blocks**. Open the [Equipment Bench](docs/CRAFTING.md) to unlock
+the **Armor of Yara** tab with eight advancements. Choose a piece and click
+**Craft**. The bench takes materials from your inventory.
 
-For a quiet approach, the **Ghillie** suit will cut the distance at which
-mobs spot you by 35%. Once they start chasing you, camouflage won't help.
-
-In a fight, **Special Forces** armor will let you recover half a heart after
-eight seconds without taking damage. Swap in heavier plates for extra protection
-against hard hits. You can mix the two sets and keep the healing bonus.
-
-Heading into the Nether? The **Flamethrower** suit will cut fire and lava damage
-by 75%, but you'll still burn. Prefer to choose your own protection? The
-**Officer** uniform will be the only set you can enchant.
-
-[Compare all nine sets and helmets](docs/ARMOR.md)
+With [JEI](docs/COMPATIBILITY.md#just-enough-items), press **R** on a piece
+to see its recipe. With [TaCZ](docs/COMPATIBILITY.md#tacz-holsters), keep a
+pistol on your hotbar to carry it on your thigh or Officer belt.
 
 ## Package structure
 
@@ -69,13 +74,16 @@ io.github.tylrex.yaranmodernarmors
 ```
 
 [Full source and resource tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·
-[Equipment bench](docs/CRAFTING.md) · [Contributing](CONTRIBUTING.md)
+[Build and test](docs/BUILD.md) · [Contributing](CONTRIBUTING.md)
 
-## Credits and contact
+## Support and credits
+
+[Report a bug](https://github.com/Tylrex/YaranModernArmors/issues/new/choose) with your mod versions and steps to reproduce it.
 
 - Developer: **Tylrex** (Discord: `wufus42`)
 - Original idea: **Y0m1**
 
 ---
 
-[MIT License](LICENSE) · [Artwork and third-party notices](THIRD_PARTY_NOTICES.md)
+Code and documentation: [MIT](LICENSE). [Artwork and third-party notices](THIRD_PARTY_NOTICES.md).
+This is an unofficial fan project, unaffiliated with Mojang, Microsoft or Ubisoft.

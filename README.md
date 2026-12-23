@@ -63,8 +63,8 @@ io.github.tylrex.yaranmodernarmors
 ├── network/                    Balance settings and holster updates
 └── client/                     Client setup and bench screen
     ├── render/                 GeckoLib models, poses and armor layers
-    ├── mixin/                  Flat skin layer under headgear
-    └── compat/                 TaCZ holsters, hand poses and 3D Skin Layers
+    ├── mixin/                  First-person sleeves and flat hats under headgear
+    └── compat/                 TaCZ holsters and 3D Skin Layers
 ```
 
 [Full source and resource tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·

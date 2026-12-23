@@ -4,8 +4,8 @@ Target platform: Minecraft Java 1.21.1, Java 21, NeoForge 21.1.x and GeckoLib 4.
 The distribution target is one JAR across compatible NeoForge builds. The exact
 range depends on the NeoForge APIs and GeckoLib version used by each release.
 
-See [version evidence](BUILD.md#version-boundaries), [TaCZ](COMPATIBILITY.md#tacz-holsters),
-[3D Skin Layers](COMPATIBILITY.md#3d-skin-layers) and the [test matrix](BUILD.md#verification).
+See [TaCZ](#tacz-holsters), [3D Skin Layers](#3d-skin-layers),
+[Fresh Animations](#fresh-animations-player-extension) and the [tested versions](BUILD.md#verification).
 
 ## Installation requirements
 
@@ -26,10 +26,25 @@ compatible TaCZ builds on both sides.
 
 | Profile | Expected behavior |
 |---|---|
-| Base game with NeoForge and GeckoLib | Armor works without either optional mod, including after reconnecting to a dedicated server. |
+| Base game with NeoForge and GeckoLib | Armor works without optional mods, including after reconnecting to a dedicated server. |
 | 3D Skin Layers | Gloves cover the cuffs. Exposed skin stays visible between straps and on bare hands. |
 | TaCZ | Pistols sit in the belt or thigh holster. Drawing, switching and removing gear must never duplicate or lose a pistol. |
-| Both integrations | A second player sees the correct sleeves and holster while the wearer crouches, aims and reloads. |
+| TaCZ and 3D Skin Layers | A second player sees the correct sleeves and holster while the wearer crouches, aims and reloads. |
+| Fresh Animations: Player Extension | Gloves follow the animated hand in first person, including when crouching or looking up and down. |
+
+## Fresh Animations: Player Extension
+
+To use [Player Extension](https://modrinth.com/resourcepack/fa-player-extension),
+install [Entity Model Features](https://modrinth.com/mod/entity-model-features)
+and [Entity Texture Features](https://modrinth.com/mod/entitytexturefeatures)
+on the client. Enable Player Extension in **Options → Resource Packs**.
+If you also use [Fresh Animations](https://modrinth.com/resourcepack/fresh-animations),
+place Player Extension above it. The server needs neither the packs nor these two mods.
+
+Gloves follow the arm Minecraft draws for each hand. A mod that replaces
+Minecraft's arm renderer entirely can skip the [sleeve pass](MODELS.md#first-person).
+If a glove disappears, compare an empty hand with the item equipped and
+report the item, main hand and active packs.
 
 ## TaCZ holsters
 
@@ -82,9 +97,6 @@ If a cuff still shows through a glove, compare the same pose with that
 sleeve turned off in **Options → Skin Customization**. Include both views,
 the uniform and the arm width in a bug report. The mod leaves your skin
 settings alone.
-
-First-person armor follows the arm rendered by Minecraft. An item that
-renders without a player arm will not show a floating glove.
 
 ### How the fit works
 

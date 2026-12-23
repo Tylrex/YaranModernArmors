@@ -1,15 +1,15 @@
 package io.github.tylrex.yaranmodernarmors.client.render;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.tylrex.yaranmodernarmors.YaranModernArmors;
 import io.github.tylrex.yaranmodernarmors.armor.*;
 import io.github.tylrex.yaranmodernarmors.client.compat.SkinLayerFit;
-import io.github.tylrex.yaranmodernarmors.client.compat.TaczHandPose;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
@@ -19,7 +19,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderArmEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.model.GeoModel;
@@ -53,23 +52,19 @@ public final class UniformRenderer implements GeoRenderProvider {
                 ? slim : classic;
     }
 
-    // PlayerRenderer poses an empty hand at age zero. Keep that pose separate from
-    // the shared player model, which may still be posed for a third-person view.
+    // GeckoLib reads visibility from the whole model. Give it just the arm being
+    // drawn without changing the player's other arm or third-person pose.
     private static final class Arms {
-        static final boolean HAS_TACZ = ModList.get().isLoaded("tacz");
-        static final HumanoidModel<?> RIGHT = pose(true, true);
-        static final HumanoidModel<?> LEFT = pose(false, true);
-        static final HumanoidModel<?> GUN_RIGHT = pose(true, false);
-        static final HumanoidModel<?> GUN_LEFT = pose(false, false);
+        static final HumanoidModel<?> RIGHT = pose(true);
+        static final HumanoidModel<?> LEFT = pose(false);
 
-        private static HumanoidModel<?> pose(boolean right, boolean bob) {
+        private static HumanoidModel<?> pose(boolean right) {
             var root = HumanoidModel.createMesh(CubeDeformation.NONE, 0).getRoot().bake(64, 64);
             var model = new HumanoidModel<>(root);
             model.young = false;
             model.setAllVisible(false);
             var arm = right ? model.rightArm : model.leftArm;
             arm.visible = true;
-            if (bob) AnimationUtils.bobModelPart(arm, 0, right ? 1 : -1);
             return model;
         }
     }
@@ -91,11 +86,10 @@ public final class UniformRenderer implements GeoRenderProvider {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void renderSleeve(RenderArmEvent event) {
-        var player = event.getPlayer();
+    public static void renderSleeve(AbstractClientPlayer player, ModelPart arm, boolean right,
+            PoseStack pose, MultiBufferSource buffers, int light) {
         var stack = player.getItemBySlot(EquipmentSlot.CHEST);
-        if (player.isInvisible() || player.isSpectator()
+        if (!arm.visible || player.isInvisible() || player.isSpectator()
                 || !(stack.getItem() instanceof UniformItem item)
                 || item.uniform == ArmorCatalog.OFFICER
                 || !(GeoRenderProvider.of(stack) instanceof UniformRenderer provider)) {
@@ -103,16 +97,12 @@ public final class UniformRenderer implements GeoRenderProvider {
         }
 
         var renderer = provider.rendererFor(player);
-        boolean right = event.getArm() == HumanoidArm.RIGHT;
-        var arm = right ? Arms.RIGHT : Arms.LEFT;
-        if (Arms.HAS_TACZ && TaczHandPose.usesStraightArms()) {
-            arm = right ? Arms.GUN_RIGHT : Arms.GUN_LEFT;
-        }
-        var buffers = event.getMultiBufferSource();
+        var model = right ? Arms.RIGHT : Arms.LEFT;
+        var target = right ? model.rightArm : model.leftArm;
+        target.copyFrom(arm);
         float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
-        renderer.prepForRender(player, stack, EquipmentSlot.CHEST, arm, buffers, partial, 0, 0, 0, 0);
-        renderer.defaultRender(event.getPoseStack(), item, buffers, null, null, 0, partial,
-                event.getPackedLight());
+        renderer.prepForRender(player, stack, EquipmentSlot.CHEST, model, buffers, partial, 0, 0, 0, 0);
+        renderer.defaultRender(pose, item, buffers, null, null, 0, partial, light);
     }
 
     private static final class Model extends GeoModel<UniformItem> {

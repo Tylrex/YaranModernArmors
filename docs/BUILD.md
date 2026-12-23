@@ -68,6 +68,30 @@ restore the previous mod set and backup together if saved data changed.
 
 ## Verification
 
+### Results for 0.2.0-beta.12
+
+Both JUnit tests passed on NeoForge 21.1.150. The packaged JAR passed five
+project GameTests and four local checks on 21.1.268 with TaCZ 1.2.0-hotfix2.
+SHA-256: `cd85f77f86ebffa7d6ac34eb5891335c10eae36d09c3a9bd35e6b33bbde10b5b`.
+
+On 21.1.250 with GeckoLib 4.9.6, crouching in first person exposed the
+Slim hand beside the Flamethrower glove in beta.11. With the same skin
+and packs in beta.12 the glove followed the hand. Both profiles below
+used [Player Extension 1.1.0](https://modrinth.com/resourcepack/fa-player-extension/version/Wj7NeGjP)
+above Fresh Animations 1.10.4, Entity Model Features 3.3.11 and Entity
+Texture Features 7.2.5.
+
+| Skin and main hand | Additional mods | In-game checks |
+|---|---|---|
+| Slim, right | TaCZ 1.1.8-hotfix-r7, 3D Skin Layers 1.11.3, Sodium 0.8.13 | Flamethrower and Field I gloves, Glock 17, AK-47, belt and thigh holsters in motion |
+| Classic, left | TaCZ 1.2.0-hotfix2, 3D Skin Layers 1.12.0 | Heavy Special Forces and Field I gloves, Glock 17, AK-47, full-body movement |
+
+Gloves stayed aligned while looking up and down, jumping and crouching.
+Classic also passed without the optional mods or animation packs. A raised
+leg can expose skin above the Special Forces thigh pad in either profile.
+These were singleplayer checks. We did not test a full modpack or a second
+client for this build.
+
 ### Results for 0.2.0-beta.11
 
 Both JUnit tests passed on NeoForge 21.1.150. The packaged JAR passed five
@@ -324,6 +348,12 @@ and Sodium 0.8.13. Equip Field I, switch from third person to first person
 with an empty hand, then draw a Glock 17 and an AK-47. Compare the same skin
 with a beret, the Flamethrower helmet and no headgear. Repeat the headgear
 check without optional mods.
+
+For the [Player Extension](COMPATIBILITY.md#fresh-animations-player-extension)
+regression, compare the empty hand standing and crouching, then look up,
+look down and jump. The glove must move with the hand throughout. Switch
+the main hand in Skin Customization and repeat. In third person, check the
+boots and thigh holster mid-stride and the Officer belt while crouching.
 
 Select tests by the behavior at risk. Use JUnit for pure rules, GameTest for
 world interactions and a real Minecraft client for visuals and multiplayer.

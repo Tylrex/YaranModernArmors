@@ -65,16 +65,15 @@ separately from GeckoLib geometry.
 
 ### First person
 
-`UniformRenderer` listens for NeoForge's `RenderArmEvent`. It draws only
-the requested chestplate arm in the caller's pose, then lets Minecraft draw
-the hand and skin. A separate neutral pose for each hand prevents a previous
-third-person animation from carrying over. The Officer belt has no sleeves.
+NeoForge fires `RenderArmEvent` before Minecraft poses the arm. At the end
+of `PlayerRenderer.renderHand`, `PlayerRendererMixin` passes the arm that
+Minecraft just drew to `UniformRenderer`. This includes pose changes from
+[Fresh Animations](COMPATIBILITY.md#fresh-animations-player-extension) and TaCZ.
 
-TaCZ resets both arm rotations when it renders a gun. In that pass the
-sleeves use straight arms too. For an empty hand they retain Minecraft's
-idle tilt. Use the stack TaCZ is drawing, which can lag behind the selected
-slot. The arm event already identifies the first-person pass. The TaCZ
-1.1.8 port has no `AnimationRenderContext` class.
+`ModelPart.copyFrom` copies the arm's position, rotation and scale into a
+cached model with only that arm visible. GeckoLib draws the matching sleeve
+on the same pose stack without changing the player model. The Officer belt
+has no sleeves.
 
 ### Asset acceptance
 

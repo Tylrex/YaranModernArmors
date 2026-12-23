@@ -27,8 +27,10 @@ YaranModernArmors/
 │   └── client/
 │       ├── BenchScreen.java           Menu controls and client registration
 │       ├── render/UniformRenderer.java
-│       ├── mixin/PlayerModelMixin.java Flat hat fit after player animation
-│       └── compat/                    HolsterLayer, TaczHandPose and SkinLayerFit
+│       ├── mixin/
+│       │   ├── PlayerModelMixin.java  Flat hat fit after player animation
+│       │   └── PlayerRendererMixin.java First-person sleeves after arm animation
+│       └── compat/                    HolsterLayer and SkinLayerFit
 ├── src/test/java/<pkg>/armor/LoadoutTest.java
 └── src/gametest/
     ├── java/<pkg>/BenchTests.java

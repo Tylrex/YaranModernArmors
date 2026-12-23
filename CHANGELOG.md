@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-beta.12
+
+Gloves now follow your hand in first person with
+[Fresh Animations: Player Extension](docs/COMPATIBILITY.md#fresh-animations-player-extension).
+They stay on when you crouch, jump or look up and down, with either main hand.
+
+Stop the game and server, replace the JAR on both sides and restart.
+Your items, settings and resource packs carry over.
+
 ## 0.2.0-beta.11
 
 Switching to first person while wearing gloves no longer crashes the game

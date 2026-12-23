@@ -7,5 +7,5 @@ The [MIT License](LICENSE) covers original project code and documentation.
 It grants no rights to game assets, logos, models or textures. Redistribution
 of artwork requires separate permission from the rights holders.
 
-NeoForge, GeckoLib, TaCZ and 3D Skin Layers are referenced for compatibility.
+NeoForge, GeckoLib, TaCZ, 3D Skin Layers and JEI are referenced for compatibility.
 Their binaries and source code are not included.

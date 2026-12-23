@@ -78,7 +78,7 @@ public final class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     }
 
     // Center small counted recipes, keeping all nine cells available to data packs.
-    private int position(int i, int size) {
+    public static int ingredientCell(int i, int size) {
         return switch (size) {
             case 1 -> 4;
             case 2 -> 3 + i * 2;
@@ -109,7 +109,7 @@ public final class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         g.renderItem(recipe.output().getDefaultInstance(), 216, 42);
         for (int i = 0; i < recipe.costs().size(); i++) {
             var cost = recipe.costs().get(i);
-            int pos = position(i, recipe.costs().size());
+            int pos = ingredientCell(i, recipe.costs().size());
             int x = 113 + pos % 3 * 18, y = 24 + pos / 3 * 18;
             var options = cost.ingredient().getItems();
             if (options.length == 0) continue;
@@ -140,7 +140,7 @@ public final class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         if (dx < 112 || dx >= 166 || dy < 23 || dy >= 77) return;
         var costs = menu.recipes.get(selected).value().costs();
         for (int i = 0; i < costs.size(); i++) {
-            if (position(i, costs.size()) != (dx - 112) / 18 + (dy - 23) / 18 * 3) continue;
+            if (ingredientCell(i, costs.size()) != (dx - 112) / 18 + (dy - 23) / 18 * 3) continue;
             var cost = costs.get(i);
             var options = cost.ingredient().getItems();
             if (options.length == 0) return;

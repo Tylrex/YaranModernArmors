@@ -63,8 +63,9 @@ ID unless a migration exists.
 
 Common registration cannot reference client classes, even in static initializers.
 Use physical client registration for screens, rendering and visual handlers.
-Only the isolated TaCZ classes may import its API. The base mod needs neither
-optional integration to load. A visual failure cannot alter equipment or inventory.
+Only the isolated TaCZ classes may import its API. JEI discovers the client
+plugin and reads the same recipe catalog as the bench. Neither integration
+is required. A visual failure cannot alter equipment or inventory.
 
 See the [NeoForge 1.21.1 living events](https://github.com/neoforged/NeoForge/tree/2ffbdab6d4ef41bce895fbeb14cca0795af239f0/src/main/java/net/neoforged/neoforge/event/entity/living)
 and [item extension hooks](https://github.com/neoforged/NeoForge/blob/2ffbdab6d4ef41bce895fbeb14cca0795af239f0/src/main/java/net/neoforged/neoforge/common/extensions/IItemExtension.java).

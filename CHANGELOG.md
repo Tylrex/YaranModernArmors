@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-beta.13
+
+With [Just Enough Items](docs/COMPATIBILITY.md#just-enough-items) installed,
+you can look up equipment recipes and see which uniforms use a material.
+Crafting still takes place at the equipment bench.
+
 ## 0.2.0-beta.12
 
 Gloves now follow your hand in first person with

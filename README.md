@@ -23,7 +23,8 @@ for Gradle commands and tested combinations.
 At a crafting table, place three wooden slabs above three iron blocks. Open the
 equipment bench, choose a piece and select **Craft**. Materials come from your
 inventory. Red cells mark missing ingredients. Hover over an ingredient to compare
-your stock with the recipe. [View all 38 recipes](docs/RECIPES.md).
+your stock with the recipe. [View all 38 recipes](docs/RECIPES.md) or browse
+them in [Just Enough Items](docs/COMPATIBILITY.md#just-enough-items).
 
 Open a bench to unlock the **Armor of Yara** advancement tab. Earn eight
 advancements by crafting gear, wearing uniforms, recovering health and surviving
@@ -64,7 +65,7 @@ io.github.tylrex.yaranmodernarmors
 └── client/                     Client setup and bench screen
     ├── render/                 GeckoLib models, poses and armor layers
     ├── mixin/                  First-person sleeves and flat hats under headgear
-    └── compat/                 TaCZ holsters and 3D Skin Layers
+    └── compat/                 TaCZ holsters, 3D Skin Layers and JEI recipes
 ```
 
 [Full source and resource tree](docs/PROJECT_STRUCTURE.md) · [Architecture](docs/ARCHITECTURE.md) ·

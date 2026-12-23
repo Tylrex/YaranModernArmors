@@ -49,6 +49,11 @@ tasks:
     cmds:
       - '{{.GRADLE}} runClient {{.CLI_ARGS}}'
 
+  client:jei:
+    desc: Start the client with JEI and the equipment bench category
+    cmds:
+      - '{{.GRADLE}} runClient -PwithJei {{.CLI_ARGS}}'
+
   client:compat:
     desc: Start the client with TaCZ and 3D Skin Layers
     cmds:

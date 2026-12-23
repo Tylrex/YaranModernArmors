@@ -18,6 +18,7 @@ if the default Java installation is older.
 | `task verify` | `check` followed by `build`, without starting Minecraft |
 | `task gametest` / `task gametest:tacz` | GameTest server without or with TaCZ |
 | `task client` / `task client:compat` | Development client without optional mods or with TaCZ and 3D Skin Layers |
+| `task client:jei` | Development client with JEI for equipment recipe lookups |
 | `task server` / `task server:tacz` | Dedicated server without or with TaCZ, both without a GUI |
 | `task data` | NeoForge data generation |
 
@@ -33,8 +34,8 @@ The project uses Gradle 9.2.1, ModDevGradle 2.0.148 and NeoForge
 21.1.150. Pin the wrapper checksum. Centralize mod and dependency versions in
 `gradle.properties`. Expand metadata from `src/main/templates`. One distributable
 JAR contains both sides. Keep GeckoLib external and required. Compile against
-TaCZ and 3D Skin Layers without bundling them. Only client profiles should
-load 3D Skin Layers at runtime.
+TaCZ, 3D Skin Layers and JEI without bundling them. Only client profiles
+load 3D Skin Layers or JEI at runtime.
 
 ## Version boundaries
 
@@ -45,6 +46,7 @@ load 3D Skin Layers at runtime.
 | [GeckoLib 4.5.8](https://modrinth.com/mod/geckolib/version/UvKZBX05) | Older metadata lists `21.0.160` | Investigate for earlier loaders only; check renderer signatures before widening support |
 | [TaCZ 1.2.0-hotfix2](https://modrinth.com/mod/timeless-and-classics-zero/version/ynVt8gti) | [Source version catalog](https://github.com/MCModderAnchor/TACZ/blob/3d994ee93683a0e6f6234bb07b49bd1fb26e26a2/gradle/libs.versions.toml) targets 21.1.233 | Test separately from the base minimum |
 | [3D Skin Layers 1.12.0](https://modrinth.com/mod/3dskinlayers/version/OoBtZ9io) | Metadata lists Minecraft `[1.21.1]` and NeoForge `[20.2,)` | Client test candidate, not proof of fit |
+| [JEI 19.27.0.340](https://modrinth.com/mod/jei/version/YAcQ6elZ) | Optional client plugin | Compare the equipment category with the active bench catalog, including counts and ingredient alternatives. |
 
 Compile against the lowest candidate API and run the same artifact on higher
 builds. A missing method raises the minimum unless a stable common call exists.
@@ -67,6 +69,25 @@ known issues and migration notes to the release. Test upgrades on a copied world
 restore the previous mod set and backup together if saved data changed.
 
 ## Verification
+
+### Results for 0.2.0-beta.13
+
+Both JUnit tests passed on NeoForge 21.1.150. The packaged JAR passed all
+nine GameTests on 21.1.268 with TaCZ 1.2.0-hotfix2 and no JEI.
+SHA-256: `6b1179efef59b1d83d1fe903cd3d13f48da80778ca44a3af1ed1100fe03d889a`.
+
+Singleplayer checks used NeoForge 21.1.250, GeckoLib 4.9.6, a Classic skin
+and Not Enough Animations 1.12.8. Better Combat ran with Player Animator
+2.0.4 and Cloth Config 15.0.166.
+
+| Additional mods | In-game results |
+|---|---|
+| First-person Model 2.8.0, JEI 19.27.0.340 | Looking down showed the vest without a duplicate arm. JEI listed all 38 bench recipes. |
+| Better Combat 2.4.0, no JEI | The Heavy glove followed the honey bottle animation. Modern II shoulder pads followed sword swings. |
+| First-person Model 2.8.0, Better Combat 2.4.0, JEI 19.76.1.484, MezzConfig 0.7.6 | Heavy gloves followed slashes and a first-person thrust. JEI displayed the correct inputs, counts and outputs for all 38 recipes, listed the bench as the workstation and found four recipes using ghast tears. |
+
+These checks used the default recipes. They did not cover multiplayer or
+the animation mods combined with TaCZ or Fresh Animations.
 
 ### Results for 0.2.0-beta.12
 

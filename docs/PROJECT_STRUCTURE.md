@@ -30,7 +30,7 @@ YaranModernArmors/
 │       ├── mixin/
 │       │   ├── PlayerModelMixin.java  Flat hat fit after player animation
 │       │   └── PlayerRendererMixin.java First-person sleeves after arm animation
-│       └── compat/                    HolsterLayer and SkinLayerFit
+│       └── compat/                    HolsterLayer, SkinLayerFit and BenchJeiPlugin
 ├── src/test/java/<pkg>/armor/LoadoutTest.java
 └── src/gametest/
     ├── java/<pkg>/BenchTests.java

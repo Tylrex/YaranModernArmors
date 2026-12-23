@@ -28,11 +28,19 @@ public final class BenchMenu extends AbstractContainerMenu {
         }
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 104 + col * 18, 171));
         level = inventory.player.level();
+        recipes = catalog(level);
+        if (!recipes.isEmpty()) io.github.tylrex.yaranmodernarmors.EquipmentAdvancements.award(inventory.player, "root");
+    }
+
+    // JEI must show only the recipes that the menu can address by button index.
+    public static List<RecipeHolder<BenchRecipe>> catalog(Level level) {
         var list = level.getRecipeManager().getAllRecipesFor(ModBench.TYPE.get()).stream()
                 .sorted(Comparator.comparing(r -> r.id().toString())).toList();
-        if (list.size() > 128) com.mojang.logging.LogUtils.getLogger().error("Too many equipment recipes: {} (maximum 128)", list.size());
-        recipes = list.size() > 128 ? List.of() : list;
-        if (!recipes.isEmpty()) io.github.tylrex.yaranmodernarmors.EquipmentAdvancements.award(inventory.player, "root");
+        if (list.size() > 128) {
+            com.mojang.logging.LogUtils.getLogger().error("Too many equipment recipes: {} (maximum 128)", list.size());
+            return List.of();
+        }
+        return list;
     }
 
     public boolean at(BlockPos location) { return pos.equals(location); }

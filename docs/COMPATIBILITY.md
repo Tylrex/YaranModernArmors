@@ -5,7 +5,8 @@ The distribution target is one JAR across compatible NeoForge builds. The exact
 range depends on the NeoForge APIs and GeckoLib version used by each release.
 
 See [TaCZ](#tacz-holsters), [3D Skin Layers](#3d-skin-layers),
-[Fresh Animations](#fresh-animations-player-extension) and the [tested versions](BUILD.md#verification).
+[Fresh Animations](#fresh-animations-player-extension), [JEI](#just-enough-items)
+and the [tested versions](BUILD.md#verification).
 
 ## Installation requirements
 
@@ -31,6 +32,22 @@ compatible TaCZ builds on both sides.
 | TaCZ | Pistols sit in the belt or thigh holster. Drawing, switching and removing gear must never duplicate or lose a pistol. |
 | TaCZ and 3D Skin Layers | A second player sees the correct sleeves and holster while the wearer crouches, aims and reloads. |
 | Fresh Animations: Player Extension | Gloves follow the animated hand in first person, including when crouching or looking up and down. |
+| First-person Model and Not Enough Animations | Looking down shows the worn vest without an extra arm. Gloves follow the hand when drinking. |
+| Better Combat | Shoulder pads follow sword swings and gloves follow the hand during a thrust. |
+| JEI | The Equipment Bench category shows the active recipes and material counts. |
+
+## Just Enough Items
+
+Install [JEI](https://modrinth.com/mod/jei) on the client. Hover over a piece
+of armor in JEI and press **R** to see its recipe. Press **U** on a material
+or the equipment bench to see its uses. These are the default JEI controls.
+
+The Equipment Bench category shows the recipes available in your world.
+The numbers are material counts. There is no transfer button: select the
+item at the bench and click **Craft** to use materials from your inventory.
+JEI is optional and the server does not need it. For JEI 19.76.1.484,
+use NeoForge 21.1.238 or newer in the 21.1 series and install
+[MezzConfig](https://modrinth.com/mod/mezzconfig) on the client.
 
 ## Fresh Animations: Player Extension
 
